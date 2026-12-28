@@ -1,0 +1,341 @@
+{
+ "hero": {
+  "h1": "Your buyers see you from the wrong angle",
+  "sub": "I am a brand consultant in Dhaka, doing a PhD on AI in modern advertising. I help owners give buyers one clear reason to choose them.",
+  "cta": "Book a call",
+  "cta2": "Free brand sheet",
+  "hint": "Slide to break the picture",
+  "alt": "Portrait of Abdullah Al Alamin made of floating blocks. From one angle the pieces line up into his face.",
+  "wa": "Book on WhatsApp"
+ },
+ "angles": {
+  "h2": "Same steel rod, four different buyers",
+  "intro": "An invented example, not a company I worked for. It makes good, tested steel rod and delivers on time. Pick an angle and see who stops.",
+  "items": [
+   {
+    "tab": "Price",
+    "sign": "The lowest rod price today",
+    "who": "A contractor with three quotes already in hand",
+    "versus": "Every other mill, and whoever cuts the rate tomorrow",
+    "talk": "How much you will cut per ton, again"
+   },
+   {
+    "tab": "On time",
+    "sign": "Your rod arrives before your masons",
+    "who": "A site engineer paying workers to sit and wait",
+    "versus": "The cost of one idle day on site",
+    "talk": "Which morning they need it, and how early to book"
+   },
+   {
+    "tab": "Family",
+    "sign": "For the house your children inherit",
+    "who": "A couple building the only house they will ever build",
+    "versus": "The cheaper rod their contractor suggested",
+    "talk": "What goes inside the walls, and how long it must last"
+   },
+   {
+    "tab": "Proof",
+    "sign": "Test papers with every bundle",
+    "who": "The engineer who has to sign for the building",
+    "versus": "Suppliers who only say \"trust me\"",
+    "talk": "Which tests you run, then how many tons they need"
+   }
+  ],
+  "close": "The rod never changed. The buyer and the sales talk did. Choosing that angle on purpose is called positioning, and it is my job."
+ },
+ "work": {
+  "h2": "Four companies, and what I did there",
+  "items": [
+   {
+    "org": "Betopia Group, technology",
+    "h3": "From limited visibility to nationwide recognition",
+    "problem": "A large technology group with plenty to sell, and a name too few people knew.",
+    "did": "I led a central team of 71 people, for a group with 22+ business units serving 80+ countries. I built the marketing structure, the brand rules and one shared company story. Campaigns, partnerships, leadership profiles and media all ran as one plan.",
+    "change": "",
+    "img": "stage"
+   },
+   {
+    "org": "Metrocem Group, building materials",
+    "h3": "One plan for dealers and homeowners",
+    "problem": "Building materials pass through dealers, traders, corporate buyers and families. Each of them can easily hear a different story.",
+    "did": "I led brand and the media center for nearly four years. I joined up what we said to each group, then planned media, digital and local events around it.",
+    "change": "Dealer, trade, consumer and corporate communication, joined up in one plan.",
+    "img": "hall"
+   },
+   {
+    "org": "Daffodil Group, education",
+    "h3": "Parents check online before they visit",
+    "problem": "Several institutions under one group, each with its own audience to win online.",
+    "did": "I was Head of eMedia for more than four years. I ran content, campaigns and community, and looked after what people read about us online.",
+    "change": "One shared way of telling several institutions' stories online.",
+    "img": "beliefs"
+   },
+   {
+    "org": "Bengal Group of Industries",
+    "h3": "Many industries under one name",
+    "problem": "When a group makes many things, people know one product and miss the company behind it.",
+    "did": "I was Head of Brand and Communication. Brand Practitioners also wrote about the brand direction of Bengal Cement.",
+    "change": "A year leading brand strategy, media and campaigns for the group.",
+    "img": "present"
+   }
+  ],
+  "note": "The photos show me speaking at different events. They are not from each project."
+ },
+ "offers": {
+  "h2": "Find what is broken before you spend",
+  "intro": "You may be about to pay for ads, a new logo or another agency. First find out if that is the thing that needs fixing.",
+  "main": {
+   "name": "Brand diagnosis",
+   "promise": "Find out why good buyers pass you by, and what to fix first.",
+   "get": [
+    "I talk to you, your sales people and your customers",
+    "I check what a buyer sees online, in print and at the counter",
+    "One sentence that says why buyers should choose you",
+    "A short list of fixes in order, and what to stop paying for"
+   ],
+   "need": [
+    "The owner, in person or on a call, at the start and at the end",
+    "The truth about the deals you lost",
+    "Five customers I am allowed to call"
+   ],
+   "end": "We sit down and I take you through what I found. You keep the papers. Fix it yourself, or ask me to help."
+  },
+  "others": [
+   {
+    "name": "Brand position and story",
+    "for": "Companies where every sales person explains the business differently",
+    "what": "We choose your angle. Then I write the words your website, sales team and dealers will all use."
+   },
+   {
+    "name": "Marketing team setup",
+    "for": "Owners who pay a marketing team and still approve every post themselves",
+    "what": "Who does what, who approves what, and how the budget is reported. I did this for a group with 22+ business units."
+   },
+   {
+    "name": "Monthly advisor",
+    "for": "Owners who need a senior marketing head, but not every day",
+    "what": "Each month I go through the plan, the agency's work and the spending with you. I tell you what I would stop."
+   }
+  ],
+  "notfor": {
+   "h3": "Do not hire me if",
+   "items": [
+    "You need a logo by Thursday",
+    "You want a promised sales number",
+    "The product has a fault and the ads are meant to hide it",
+    "You plan to send a junior and never join yourself"
+   ]
+  },
+  "price": "There is no price list, because the jobs differ in size. You get the full price in writing before any work starts."
+ },
+ "sheet": {
+  "h2": "Why should buyers choose you?",
+  "intro": "Six short answers, about two minutes. It is free and I do not ask for your email. Your answers stay on this device until you send them.",
+  "fields": [
+   {
+    "id": "company",
+    "q": "What is your company called?",
+    "hint": "Example: Shapla Uniforms",
+    "short": "Company"
+   },
+   {
+    "id": "what",
+    "q": "What do you sell, in plain words?",
+    "hint": "Example: school uniforms",
+    "short": "What we sell"
+   },
+   {
+    "id": "who",
+    "q": "Who are your best customers?",
+    "hint": "Example: private schools in Dhaka",
+    "short": "Best customers"
+   },
+   {
+    "id": "instead",
+    "q": "If you closed tomorrow, who or what would they use?",
+    "hint": "Example: the tailor near the school gate",
+    "short": "What they compare us with"
+   },
+   {
+    "id": "only",
+    "q": "Finish this line: only we...",
+    "hint": "Example: keep every size in stock all year",
+    "short": "Only we"
+   },
+   {
+    "id": "proof",
+    "q": "What can you show a buyer who doubts it?",
+    "hint": "Example: our stock list, size by size",
+    "short": "Proof"
+   }
+  ],
+  "result": {
+   "title": "Your brand sentence, first draft",
+   "sentence": "{company} offers {what} for {who}. Without us, they would use {instead}. Only we {only}. The proof: {proof}.",
+   "test": [
+    "Is this true for you, but not for your competitor?",
+    "Would your best customer say the same about you?",
+    "Could you show the proof today, from your phone?"
+   ]
+  },
+  "copy": "Copy my sentence",
+  "send": "Send it to me on WhatsApp",
+  "sendnote": "WhatsApp opens with your answers typed in, and you press send. I read it myself and tell you what I would change.",
+  "empty": "Start with your company name. Your sentence builds here as you type.",
+  "wait": "This is an example. Fill in all six and yours is ready to send."
+ },
+ "film": {
+  "h2": "My job in 31 seconds",
+  "line": "My job in 31 seconds."
+ },
+ "ideas": {
+  "h2": "Four things I will argue for",
+  "beliefs": [
+   {
+    "h3": "Your brand is the behaviour you tolerate",
+    "p": "Culture is whatever a company lets pass. Customers meet it on the phone and at the counter. Find the last rude reply that nobody corrected. Correct it this week, before you approve another ad."
+   },
+   {
+    "h3": "A discount is often a missing explanation",
+    "p": "Good people price themselves low when they lack confidence. Companies do it too. Before the next discount, ask your sales person why you cost more. If the answer is weak, fix the answer and quote the full price again."
+   },
+   {
+    "h3": "Your sales team already knows the problem",
+    "p": "Put three sales people in three rooms. Ask each one what the company does and why people buy. If you hear three companies, so do your customers. Agree on one answer before you print anything."
+   },
+   {
+    "h3": "Your toughest competitor may be nobody",
+    "p": "Call five people who asked for a price and never came back. Ask what they bought in the end. If most bought nothing, a lower price will not save you. They need a reason to decide now."
+   }
+  ],
+  "links": [
+   {
+    "title": "Bangladesh's Next Export Revolution: AI Talent, Not Just Labor",
+    "where": "On my LinkedIn articles page, July 2026",
+    "url": "https://www.linkedin.com/in/abdullah13/recent-activity/articles/"
+   },
+   {
+    "title": "Success Always Has Critics: Why Emerging Economies Need Both Builders and Accountability",
+    "where": "On my LinkedIn articles page",
+    "url": "https://www.linkedin.com/in/abdullah13/recent-activity/articles/"
+   },
+   {
+    "title": "The brand direction of Bengal Cement",
+    "where": "Brand Practitioners",
+    "url": "https://brandpractitioners.com/?p=42623"
+   }
+  ]
+ },
+ "about": {
+  "h2": "I learned this from the inside",
+  "p": [
+   "I have spent 14+ years in brand, marketing and communication. In every job listed here I sat inside the company, so I had to live with my own advice.",
+   "At Betopia I also wrote the rules for media, crisis, sponsorship, events, social media and budget. It is dull work. It is also what keeps a brand steady on a bad day.",
+   "I am also doing a PhD on AI in modern advertising. My iMBA is from Gies College of Business in the USA.",
+   "Today I am Chief Business Officer at Astronode. I also take consulting work with owners. It starts with one question: what should people know you for?"
+  ],
+  "career_h3": "Where I have worked since 2016",
+  "career": [
+   {
+    "role": "Chief Business Officer",
+    "org": "Astronode",
+    "when": "Nov 2026 to now"
+   },
+   {
+    "role": "Chief Marketing Officer",
+    "org": "Betopia Group",
+    "when": "from Feb 2026"
+   },
+   {
+    "role": "Head of Marketing",
+    "org": "Betopia Group",
+    "when": "Jul 2025 to Jan 2026"
+   },
+   {
+    "role": "Head of Brand and Communication",
+    "org": "Bengal Group of Industries",
+    "when": "Jun 2024 to Jun 2025"
+   },
+   {
+    "role": "Deputy Manager, Brand and Media Center Lead",
+    "org": "Metrocem Group",
+    "when": "Aug 2020 to Jun 2024"
+   },
+   {
+    "role": "Head of eMedia",
+    "org": "Daffodil Group",
+    "when": "Feb 2016 to Aug 2020"
+   }
+  ],
+  "facts": [
+   {
+    "k": "Languages",
+    "v": "Bangla, English and Hindi"
+   }
+  ],
+  "study_h3": "What I studied",
+  "study": [
+   [
+    "PhD, AI in modern advertising",
+    "In progress"
+   ],
+   [
+    "iMBA",
+    "Gies College of Business, University of Illinois Urbana-Champaign, USA"
+   ],
+   [
+    "MBA in Human Resource Management",
+    "Daffodil Institute of IT"
+   ],
+   [
+    "BBA in Marketing",
+    "Daffodil Institute of IT"
+   ]
+  ]
+ },
+ "faq": {
+  "h2": "What owners should ask me",
+  "items": [
+   {
+    "q": "Will this increase my sales?",
+    "a": "I will not promise a number. Your price, stock and sales people matter too. My part is to make it clear why a buyer should choose you. We agree at the start how we will check that."
+   },
+   {
+    "q": "I already have an agency. Why add you?",
+    "a": "Keep them. An agency makes the work. I help you decide what the work should say. They get a clear brief, and you can judge what comes back."
+   },
+   {
+    "q": "My business is small. Is this for me?",
+    "a": "If you already have customers and you will take part yourself, yes. If you are just starting, use the free sheet first. It will show you which answers you still have to find."
+   },
+   {
+    "q": "I am outside Bangladesh. Can we work together?",
+    "a": "Yes, by video call and WhatsApp, in English, Bangla or Hindi. If you want to sell in Bangladesh, bring me in before you translate your ads."
+   }
+  ]
+ },
+ "book": {
+  "h2": "What do buyers get wrong about you?",
+  "intro": "Tell me in two lines. Pick what you need below. If you do not know yet, we will work it out on the call.",
+  "needs": [
+   "Brand diagnosis",
+   "Brand position and story",
+   "Marketing team setup",
+   "Monthly advisor",
+   "Not sure yet"
+  ],
+  "send": "Send on WhatsApp",
+  "after": "WhatsApp opens with your message typed in, and you press send. I read it and reply to fix a time for the call.",
+  "other": "If you would rather phone or email:"
+ },
+ "nav": [
+  "Work",
+  "Services",
+  "Free brand sheet",
+  "About"
+ ],
+ "meta": {
+  "title": "Abdullah Al Alamin, brand consultant",
+  "description": "Brand consultant in Dhaka, with 14+ years in brand, marketing and communication. Book a call on WhatsApp, or write your brand sentence free."
+ }
+}
