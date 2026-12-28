@@ -1,19 +1,19 @@
 # Abdullah Al Alamin, portfolio site
 
-A fast static site for Abdullah's brand consulting work. A 3D portrait made of 92 floating blocks lines up into his face, then the page explains one idea: buyers judge you from the angle you give them.
+Portfolio and consulting site. One set of 3D blocks sits behind the page and rebuilds itself as you scroll: his portrait, a number, a city, a neural network, a globe, a tree, a heap and a speech bubble. Drag turns it, a tap breaks it.
 
-No framework and no runtime libraries.
+No framework and no runtime libraries. The plan behind the design is in `docs/PLAN.md`.
 
 ## Change something
 
 | To change | Edit |
 |---|---|
-| Words, jobs, education, services | `src/copy.json` |
+| Words, services, jobs, education, notes | `src/content.json` |
 | Colours, spacing, type | `src/style.css` |
-| Page behaviour and animation | `src/page.js` |
-| The 3D portrait | `src/hero.js` and `src/blocks.json` |
-| Page structure, email and phone number | `build.py` |
-| Photos, film, font | `public/` |
+| Page behaviour | `src/page.js` |
+| The 3D blocks and their shapes | `src/world.js` |
+| Page structure, email, phone number, site address | `build.py` |
+| Photos, creatives, film, font | `public/` |
 
 Never edit `dist/`. It is rebuilt every time.
 
@@ -39,8 +39,8 @@ python tests/check_browser.py
 
 1. GitHub builds the site.
 2. It checks for missing files, broken section links, heavy photos and wording that must stay off the site.
-3. It opens the site at six screen sizes and tests the menu, the billboard, the brand sheet and the WhatsApp links.
-4. Vercel builds the same code. A push to `main` becomes the live site. Any other branch or pull request gets its own private preview link.
+3. It opens the site at nine screen sizes, checks the 3D runs, and tests the menu, the problem picker, the carousel, the phone and the WhatsApp messages.
+4. Once this repository is linked in the Vercel project settings (Git), Vercel builds the same code. A push to `main` becomes the live site. Any other branch or pull request gets its own private preview link.
 
 Vercel also runs the file and wording check itself, so a broken build never replaces the live site. Screenshots of each GitHub run are kept for 14 days under the run's artifacts.
 

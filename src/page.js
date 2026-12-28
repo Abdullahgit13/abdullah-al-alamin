@@ -1,65 +1,103 @@
-/* Page behaviour: trivision sign, position sheet, film, booking. No library, nothing runs while idle. */
-(() => {
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],WA='https://wa.me/8801680304788?text=';
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,DATA=JSON.parse($('#data').textContent);
+/* The page around the blocks: which shape shows where, and every tap. Block drawing lives in world.js. */
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
+const DATA=JSON.parse($('#data').textContent),still=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let write=()=>{};const link=t=>`https://wa.me/${DATA.wa}?text=${encodeURIComponent(t)}`,store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
-/* ---- sign: slats carry the next message on their side and turn once ---- */
-const face=$('.face'),A=DATA.angles;let cur=0,busy=0,next=null,slats=[];
-const lay=()=>{const n=innerWidth<=860?8:12;if(slats.length!==n){face.style.setProperty('--n',n);face.innerHTML=Array.from({length:n},(_,i)=>`<div class="slat" style="--i:${i}"><div><b></b></div><div><b></b></div></div>`).join('');slats=[...face.children];slats.forEach(s=>put(s.children[0],cur))}face.style.setProperty('--w',(face.clientWidth/n)+'px')};
-const put=(f,k)=>{f.className='t'+k;f.firstChild.textContent=A[k].sign};
-const turn=(k,auto)=>{if(busy){next=k;return}if(k===cur)return;const o=A[k];$('#who').textContent=o.who;$('#vs').textContent=o.versus;$('#talk').textContent=o.talk;if(!auto)$('#signtxt').textContent=o.sign;
- if(still){cur=k;slats.forEach(s=>put(s.children[0],k));return}
- busy=1;slats.forEach(s=>put(s.children[1],k));face.offsetWidth;slats.forEach(s=>s.classList.add('go'));
- setTimeout(()=>{slats.forEach(s=>{put(s.children[0],k);s.classList.remove('go')});cur=k;busy=0;if(next!==null){const q=next;next=null;turn(q)}},640+slats.length*34)};
-/* keep room for the longest answer, so nothing below jumps */
-const room=()=>{const D=[['#who','who'],['#vs','versus'],['#talk','talk']],r=$('.read');r.style.minHeight='';const now=D.map(([s])=>$(s).textContent);let m=0;A.forEach(o=>{D.forEach(([s,k])=>$(s).textContent=o[k]);m=Math.max(m,r.offsetHeight)});D.forEach(([s],i)=>$(s).textContent=now[i]);r.style.minHeight=m+'px'};
-let wide=0;const fit=()=>{if(wide!==innerWidth){wide=innerWidth;lay();room()}};fit();addEventListener('resize',fit);document.fonts?.ready.then(room);
-/* the sign turns by itself while you look at it, until you choose an angle */
-let own=0,tour=0,left=8;const stop=()=>{own=1;clearInterval(tour)};
-$('#angles').addEventListener('change',e=>{stop();turn(+e.target.value)});$('#angles').addEventListener('pointerdown',stop);
-if(!still)new IntersectionObserver(([e])=>{clearInterval(tour);if(e.isIntersecting&&!own)tour=setInterval(()=>{if(document.hidden||busy)return;if(own||!left--)return stop();const k=(cur+1)%A.length;$$('[name=angle]')[k].checked=true;turn(k,1)},3400)},{threshold:.6}).observe(face);
+/* ---- the story ---- */
+const canvas=$('#world'),bar=$('.bar'),calm=$('.calm'),trip=$('#trip'),end=$('#contact'),panel=$('.panel');
+const G={pis:[221,232,196],mist:[243,246,236],but:[244,230,184],bot:[12,58,45],sky:[207,226,234]},SH={scale:'city',net:'net',globe:'globe',tree:'tree'},GR={scale:'but',net:'bot',globe:'sky',tree:'pis'};
+const CH=$$('.ch').map(el=>({el,say:$('.say',el),pin:$('.pin',el),tags:$('.tags',el),shape:el.dataset.s,g:el.dataset.g,top:0,h:0,ph:0,sh:0})),FIRST=CH.slice(0,-1),LAST=CH[CH.length-1],heap=CH.find(c=>c.el.id==='start'),PARTS=$$('.ch,.sec');
+let W=null,world=null,vh=1,vw=0,held='',mode='',loop=0,tint=null,gid=0,gliding=false,spot=null;
+const flat=()=>root.classList.contains('flat'),wide=()=>vw>860||(innerHeight<501&&innerWidth/innerHeight>1.44),jump=y=>scrollTo({top:y,behavior:'instant'});
+/* where the reader is: which part, and how far through it. Kept so that turning the phone does not lose the place */
+const mark=()=>{const y=scrollY;let b=PARTS[0];for(const p of PARTS)if(p.getBoundingClientRect().top<=2)b=p;const r=b.getBoundingClientRect();spot={b,f:clamp(-r.top/Math.max(1,r.height),0,1)};return y},back=()=>{if(spot)jump(spot.b.getBoundingClientRect().top+scrollY+spot.f*spot.b.offsetHeight)};
+const sizes=()=>{const y=scrollY;CH.forEach(c=>{const r=c.el.getBoundingClientRect();c.top=r.top+y;c.h=r.height;if(c.pin){c.ph=c.pin.offsetHeight;c.sh=c.say.offsetHeight;c.pin.style.top=Math.min(0,vh-c.ph)+'px'}})};
+const measure=(keep)=>{vw=innerWidth;root.style.setProperty('--sv',innerHeight/100+'px');vh=innerHeight;mode='';sizes();if(keep&&spot){back();sizes()}frame()};
+const goFlat=()=>{const was=spot&&spot.b;world?.run(false);W=null;root.classList.add('flat');bar.classList.remove('lite');FIRST.forEach(c=>{c.o=null;c.pin.style.pointerEvents=c.pin.style.top='';[c.say,c.tags].forEach(e=>e?.style.removeProperty('--o'))});if(was)jump(was.getBoundingClientRect().top+scrollY)};
+const goLive=()=>{const was=spot&&spot.b;W=world;root.classList.remove('flat');held='';measure();if(was){jump(was.getBoundingClientRect().top+scrollY);measure()}};
+const box=(m,rect)=>{const k=m+vw+vh;if(k===mode)return;mode=k;W.layout(rect())};
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),paint=c=>{tint=c;W.ground(c);bar.classList.toggle('lite',c[0]+c[1]+c[2]<330&&!bar.classList.contains('solid'))};
+const settle=c=>{if(held===c.shape)return;held=c.shape;W.pose(c.shape,c.shape,0)};
+const frame=()=>{loop=0;const y=mark(),ct=calm.offsetTop,cb=ct+calm.offsetHeight,H=innerHeight;bar.classList.toggle('far',y>H*.6);bar.classList.toggle('solid',(y>ct-60&&y<cb-60)||(y>=cb-60&&(wide()||y>LAST.top+H*.5-70)));
+ if(!W)return;const under=y>=ct&&y+H<=cb||(!wide()&&panel.getBoundingClientRect().top<=60);W.run(!under&&!document.hidden&&!$('dialog[open]'));if(under)return;
+ if(y>ct+calm.offsetHeight/2){box(wide()?'dl':'pl',()=>wide()?{x:vw*.54,y:70,w:vw*.44,h:H-130}:{x:0,y:60,w:vw,h:vh*.5-60});if(held!=='bubble'){held='bubble';W.pose('bubble','bubble',0)}paint(LAST.ground||G.pis);return}
+ let i=0;while(i<FIRST.length-1&&y>=FIRST[i+1].top)i++;const c=FIRST[i],n=FIRST[i+1],edge=c.top+c.h-Math.max(vh,c.ph),t=n?clamp((y-edge)/(n.top-edge),0,1):0;
+ if(wide())box('d',()=>({x:vw*.47,y:50,w:vw*.51,h:vh-80}));else{mode='';const f=k=>clamp(vh-Math.min(k.sh,vh)-96,150,vh*.48),h=f(c)+(n?(f(n)-f(c))*t:0);W.layout({x:0,y:58,w:vw,h})}
+ FIRST.forEach((k,j)=>{const o=j===i?clamp(1-(y-edge)/(vh*.34),0,1):j===i+1?clamp((t-.5)/.4,0,1):0;if(k.o!==o){k.o=o;[k.say,k.tags].forEach(e=>e&&e.style.setProperty('--o',o));k.pin.style.pointerEvents=o>.35?'':'none'}});
+ if(gliding&&c!==heap)gliding=false;
+ if(n&&t>.02&&t<.98){gliding=false;held='';W.pose(c.shape,n.shape,clamp((t-.06)/.8,0,1));paint(mix(G[c.g],G[n.g],clamp((t-.4)/.2,0,1)))}else{const k=t>=.98?n:c;settle(k);if(!gliding)paint(G[k.g])}};
+const ask=()=>{if(!loop)loop=requestAnimationFrame(frame)};
+/* ground glides to a new colour when the visitor picks something */
+const glide=(to,ms=700)=>{const from=tint||to,t0=performance.now(),id=++gid;gliding=true;const step=now=>{if(id!==gid||!gliding||!W)return;const t=clamp((now-t0)/ms,0,1);paint(mix(from,to,t*t*(3-2*t)));if(t<1)requestAnimationFrame(step);else{gliding=false;ask()}};requestAnimationFrame(step)};
+const typing=()=>document.activeElement?.matches('input,textarea,select');
+try{world=!flat()&&window.World?World(canvas,{face:'face.webp',onlost:goFlat,onback:goLive}):null}catch{}
+addEventListener('scroll',ask,{passive:true});document.addEventListener('visibilitychange',ask);
+addEventListener('resize',()=>{if(innerWidth!==vw||(Math.abs(innerHeight-vh)>120&&!typing()))measure(true)});
+new ResizeObserver(()=>{sizes();ask()}).observe($('main'));
+if(!world)goFlat();else{W=world;W.calm=still;CH.forEach(c=>c.g==='bot'&&c.el.classList.add('dk'));
+ /* first moment: the messy heap builds his face */
+ if(!still&&scrollY<innerHeight*.3){held='face';W.pose('heap','heap',0)}
+ W.ready.then(()=>{root.classList.add('ready');if(held==='face'&&!still)setTimeout(()=>{if(held==='face')W?.morph('face')},250)});
+ measure();addEventListener('load',()=>measure());document.fonts?.ready.then(()=>measure())}
+/* keyboard: bring a chapter into view when something inside it gets focus */
+trip.addEventListener('focusin',e=>{const c=CH.find(k=>k.el.contains(e.target));if(W&&c&&c.o<.6&&e.target.matches(':focus-visible'))jump(c.top+2)});
 
-/* ---- position sheet ---- */
-const S=DATA.sheet,ids=S.fields.map(f=>f.id),KEY='position-sheet';
-const val=i=>{const v=$('#s-'+i).value.trim().replace(/[.!?\u0964\s]+$/,'');return i==='only'?v.replace(/^(only\s+we|we\s+only|only|we)\s+/i,''):i==='company'?v:v.replace(/^(The|A|An|Our|My|We|Other|Any|Big|Small|Local|Private|People|Families|Parents|Doctors?|Schools?|Shops?)\b/,m=>m.toLowerCase())};
-const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const plain=()=>S.sentence.replace(/\{(\w+)\}/g,(_,i)=>val(i)||'...');
-const demo=()=>{let n=0;return S.sentence.split(/(\{\w+\})/).map(p=>{const m=p.match(/^\{(\w+)\}$/);return (m?S.eg[m[1]]:p).split(/(\s+)/).map(w=>w.trim()?`<span class="ty${m?' ey':''}" style="--i:${n++}">${esc(w)}</span>`:w).join('')}).join('')};
-const show=()=>{const any=ids.some(val);$('#line').innerHTML=any?S.sentence.replace(/\{(\w+)\}/g,(_,i)=>val(i)?`<u>${esc(val(i))}</u>`:`<i>${S.fields.find(f=>f.id===i).short}</i>`):demo();$('#sendsheet').href=WA+encodeURIComponent(`Hi Abdullah, this is my brand sheet.\n\n${plain()}`);$('#copied').hidden=true;const all=ids.every(val);$('.done').hidden=!all;$('#wait').hidden=all};
-try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(typeof d[i]==='string')$('#s-'+i).value=d[i]})}catch{}
-$('#sheetform').addEventListener('input',()=>{show();try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(ids.map(i=>[i,$('#s-'+i).value]))))}catch{}});
-$('#sheetform').addEventListener('submit',e=>e.preventDefault());
-$('#copysheet').addEventListener('click',async()=>{const o=$('#copied');try{await navigator.clipboard.writeText(plain());o.textContent='Copied.'}catch{o.textContent='Copying is blocked here. Hold the sentence to select it.'}o.hidden=false});show();
+/* turn by drag, break by tap, lift by pointing */
+if(world){let id=null,x0=0,y0=0,lx=0,ly=0,far=0;const area=[trip,$('.sky')],tg=$('.tags'),free=e=>!e.target.closest('a,button,input,select,textarea,label,dialog');
+ area.forEach(a=>{a.addEventListener('pointerdown',e=>{if(!W||!free(e)||e.button)return;id=e.pointerId;x0=lx=e.clientX;y0=ly=e.clientY;far=0});
+  a.addEventListener('pointermove',e=>{if(!W)return;if(e.pointerType==='mouse'&&id===null){if(free(e))W.point(e.clientX,e.clientY);return}if(e.pointerId!==id)return;const dx=e.clientX-lx,dy=e.clientY-ly;far=Math.max(far,Math.hypot(e.clientX-x0,e.clientY-y0));if(far>6){W.drag(dx,e.pointerType==='mouse'?dy:0);tg.style.setProperty('--dx',clamp((e.clientX-x0)*.12,-26,26))}lx=e.clientX;ly=e.clientY});
+  a.addEventListener('pointerleave',()=>W?.point(null))});
+ const up=e=>{if(e.pointerId!==id)return;id=null;if(!W)return;tg.style.setProperty('--dx',0);if(far<=6&&e.type==='pointerup'){W.tap(e.clientX,e.clientY);navigator.vibrate?.(8)}W.release()};addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 
-/* ---- film loads only when asked ---- */
-$('#play').addEventListener('click',e=>{const v=document.createElement('video');v.src='film.mp4';v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');$('.film').replaceChildren(v);v.focus();v.play().catch(()=>{})});
+/* ---- numbers and the heap ---- */
+W?.number($('.nm').dataset.n);
+$$('.nm').forEach(b=>b.addEventListener('click',()=>{$$('.nm').forEach(x=>x.setAttribute('aria-pressed',x===b));W?.number(b.dataset.n)}));
+const choose=k=>{const o=DATA.start[k],on=!!o,g=on?GR[o.to]:'mist';$('.ask').hidden=on;$('.ans').hidden=!on;$('#s-h').textContent=on?o.t:DATA.ask;
+ if(on){$('#a-name').textContent=o.name;$('#a-say').textContent=o.say;$('#a-wa').href=link(o.wa);$('#a-more').dataset.open='d-'+o.to;$('#f-area').selectedIndex={scale:1,net:2,globe:3,tree:4}[o.to];write()}
+ heap.el.classList.remove('g-'+heap.g);heap.g=g;heap.el.classList.add('g-'+g);heap.shape=on?SH[o.to]:'heap';heap.el.classList.toggle('dk',g==='bot');$('.fb',heap.el).src=`still-${heap.shape}.webp`;
+ sizes();if(W){held=heap.shape;W.morph(heap.shape);glide(G[g]);ask()}(on?$('#a-wa'):$('.op')).focus({preventScroll:true})};
+$$('.op').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.k)));$('#a-again').addEventListener('click',()=>choose(-1));
 
-const F=['nm','msg'];
-/* a silent preview runs only while the film is on screen */
-if(!still&&!navigator.connection?.saveData){let pv;new IntersectionObserver(([e])=>{if(!$('#play'))return;if(e.isIntersecting){if(!pv){pv=document.createElement('video');pv.muted=pv.loop=pv.playsInline=true;pv.setAttribute('muted','');pv.setAttribute('playsinline','');pv.setAttribute('aria-hidden','true');pv.tabIndex=-1;pv.className='pv';pv.src='preview.mp4';pv.addEventListener('playing',()=>pv.classList.add('on'),{once:true});$('.film img').after(pv)}pv.play().catch(()=>{})}else pv?.pause()},{threshold:.35}).observe($('.film'))}
+/* ---- service sheets ---- */
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){const d=$('#'+o.dataset.open);d.showModal();d.scrollTop=0;root.style.overflow='hidden';ask()}else if(e.target.closest('[data-close]')||e.target.matches('dialog'))e.target.closest('dialog').close()});
+$$('dialog').forEach(d=>d.addEventListener('close',()=>{root.style.overflow='';ask()}));
 
-/* ---- everything turns to face you once, when you reach it ---- */
-if(!still){document.documentElement.classList.add('an');
- const go=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('sn');go.unobserve(e.target);const c=e.target.querySelector('.cv');if(c)setTimeout(()=>c.remove(),1500)}}),{rootMargin:'0px 0px -14% 0px'});
- $$('h2,.ph,.main,.oth>div,.job,.bel details,.pap,.close').forEach(x=>go.observe(x))}else $$('.cv').forEach(x=>x.remove());
+/* ---- swipe helper: calls move(px) while dragging and done(px, speed) at the end ---- */
+const swipe=(el,move,done)=>{let id=null,x=0,t=0,d=0;el.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('a,button'))return;id=e.pointerId;x=e.clientX;t=e.timeStamp;d=0});el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;d=e.clientX-x;if(Math.abs(d)>5){try{el.setPointerCapture(id)}catch{}move(d)}});const up=e=>{if(e.pointerId!==id)return;id=null;done(e.type==='pointercancel'?0:d,d/Math.max(1,e.timeStamp-t))};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)};
+const keys=(el,go)=>el.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&!e.target.matches('input,textarea,select')){e.preventDefault();go(d)}});
 
-/* ---- booking writes one WhatsApp message ---- */
-const picked=n=>$(`input[name=${n}]:checked`)?.value,book=()=>{const n=$('#nm').value.trim(),m=$('#msg').value.trim(),need=picked('need'),w=picked('when');$('#send').href=WA+encodeURIComponent([`Hi Abdullah, ${n?`this is ${n}. `:''}I would like to book a call.`,need?`About: ${need}.`:'',w?`Best time: ${w} (Dhaka time).`:'',m].filter(Boolean).join('\n'))};
-$('#bookform').addEventListener('input',()=>{book();try{localStorage.setItem('booking',JSON.stringify({v:F.map(i=>$('#'+i).value),need:picked('need'),when:picked('when')}))}catch{}});$('#bookform').addEventListener('submit',e=>{e.preventDefault();book()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(b){const r=$$('input[name=need]').find(x=>x.value===b.dataset.need);if(r){r.checked=true;book()}}if(e.target.closest('#menu a'))$('#menu').open=false});book();
+/* ---- work: photos on a 3D arc ---- */
+{const box=$('#flow'),fl=$('.fl'),C=$$('.fc'),T=$$('.wt'),B=$$('.cos button'),n=C.length;let p=0,raf=0,to=0;const wrap=v=>((v+n/2)%n+n)%n-n/2;
+ const put=()=>{const w=C[0].offsetWidth;C.forEach((c,i)=>{const o=wrap(i-p),a=Math.abs(o);c.style.transform=`translateX(${o*w*.74}px) translateZ(${-a*w*.52}px) rotateY(${clamp(o,-1.6,1.6)*-46}deg)`;c.style.zIndex=9-Math.round(a*2);c.style.opacity=clamp(2.05-a*1.05,0,1)})};
+ const say=()=>{const k=((Math.round(to)%n)+n)%n;T.forEach((t,i)=>t.classList.toggle('on',i===k));B.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
+ const run=()=>{raf=0;const d=to-p;if(Math.abs(d)<.002||still){p=to;put();return}p+=d*.16;put();raf=requestAnimationFrame(run)};
+ const go=d=>{to=Math.round(to)+d;say();if(!raf)raf=requestAnimationFrame(run)};
+ swipe(fl,d=>{cancelAnimationFrame(raf);raf=0;p=to-d/(C[0].offsetWidth*.8);put()},(d,v)=>go(Math.abs(d)<8?0:(Math.abs(v)>.35||Math.abs(d)>70)?-Math.sign(d):0));
+ fl.addEventListener('click',e=>{const f=e.target.closest('.fc');if(f){const o=Math.round(wrap(+f.dataset.k-to));if(o)go(o)}});B.forEach((b,i)=>b.addEventListener('click',()=>go(Math.round(wrap(i-to)))));keys(box,go);addEventListener('resize',put);put();
+ /* one slow look round when it first comes into view */
+ if(!still)new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){ob.disconnect();p=to-1.2;run()}}),{threshold:.4}).observe(fl)}
 
-/* ---- phone button bar: after the hero, not over the booking form ---- */
-const dock=$('.dock'),seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));dock.classList.toggle('on',!seen.size)});[$('.hero .go'),$('#sheet'),$('.main .btn'),$('.book')].forEach(x=>io.observe(x));
-dock.addEventListener('focusin',()=>dock.classList.add('on'));
+/* ---- notes: a phone you can turn and swipe ---- */
+{const dev=$('#dev'),st=$('.stagep'),I=$$('#reel img'),T=$$('.nt1'),D=$$('.dots i'),n=I.length,far=()=>wideNow()?-24:-14,wideNow=()=>innerWidth>860;let k=0,near=false;new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){near=true;ob.disconnect();put()}},{rootMargin:'700px'}).observe(st);
+ const put=(shift=0)=>{I.forEach((im,i)=>{im.style.setProperty('--o',clamp(i-k,-1,1)+shift);im.style.visibility=Math.abs(i-k)<2?'':'hidden';if(near&&Math.abs(i-k)<2)im.loading='eager'})};
+ const show=()=>{put();T.forEach((t,i)=>t.classList.toggle('on',i===k));D.forEach((d,i)=>d.classList.toggle('on',i===k));$('#cap').textContent=DATA.cap[k];dev.style.setProperty('--ry',far()+(k%2?10:0)+'deg');dev.style.setProperty('--rx',(k%3)*3+4+'deg')};
+ const go=d=>{k=clamp(k+d,0,n-1);show()};
+ swipe(st,d=>{dev.classList.add('hold');dev.style.setProperty('--ry',clamp(far()+d*.22,-62,62)+'deg');const w=dev.offsetWidth;put(clamp(d/w,-1,1)*((k===0&&d>0)||(k===n-1&&d<0)?.25:1))},d=>{dev.classList.remove('hold');void dev.offsetWidth;go(Math.abs(d)>46?-Math.sign(d):0)});
+ $$('.nr .pn button').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.d;k=((k+d)%n+n)%n;show()}));keys($('.nx'),go);show();
+ if(!still){dev.style.setProperty('--ry','-88deg');new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){ob.disconnect();show()}}),{threshold:.3}).observe(st)}}
 
-/* keeps what someone typed if the page updates while open */
-const back=d=>{d?.v?.forEach((v,i)=>$('#'+F[i]).value=v);for(const n of['need','when']){const r=d?.[n]&&$$(`input[name=${n}]`).find(x=>x.value===d[n]);if(r)r.checked=true}book()};
-try{back(JSON.parse(localStorage.getItem('booking')||'null'))}catch{}
-window.claude?.hot?.snapshot?.(()=>({v:F.map(i=>$('#'+i).value),need:picked('need'),when:picked('when')}));window.claude?.hot?.ready?.(back);
-addEventListener('pageshow',()=>{book();show();turn(+$('[name=angle]:checked').value)});
+/* ---- film: silent preview on screen, full film with sound on tap ---- */
+const play=$('#play');play.addEventListener('click',()=>{const v=document.createElement('video');Object.assign(v,{src:'film.mp4',poster:'film.webp',controls:true,playsInline:true,autoplay:true,tabIndex:0});v.setAttribute('playsinline','');$('.film').replaceChildren(v);v.focus();v.play().catch(()=>{});new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause()}).observe(v)});
+if(!still&&!navigator.connection?.saveData){let pv;new IntersectionObserver(([e])=>{if(!$('#play'))return;if(e.isIntersecting){if(!pv){pv=document.createElement('video');pv.muted=pv.loop=pv.playsInline=true;['muted','playsinline'].forEach(a=>pv.setAttribute(a,''));pv.setAttribute('aria-hidden','true');pv.tabIndex=-1;pv.className='pv';pv.src='preview.mp4';pv.addEventListener('playing',()=>pv.classList.add('on'),{once:true});$('.film img').after(pv)}pv.play().catch(()=>{})}else pv?.pause()},{threshold:.35}).observe($('.film'))}
 
-/* long text is folded on phones and open on wide screens, also after rotating */
-const mq=matchMedia('(max-width:860px)'),fold=()=>$$('.fold,.bel details').forEach(d=>{d.open=!mq.matches});mq.addEventListener('change',fold);
-$$('.bel summary').forEach(s=>s.addEventListener('click',e=>{if(!mq.matches)e.preventDefault()}));const tab=()=>$$('.bel summary').forEach(s=>s.tabIndex=mq.matches?0:-1);mq.addEventListener('change',tab);tab();
-const menu=$('#menu');addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.firstElementChild.focus()}});document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
+/* ---- things turn to face you once ---- */
+if(!still){root.classList.add('an');const X=$$('.calm h2,.ph,.steps li,.qa details'),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0)X.slice(0,X.indexOf(e.target)+1).forEach(x=>{if(x.classList.contains('sn'))return;x.classList.add('sn');io.unobserve(x);const c=$('.cv',x);if(c)setTimeout(()=>c.remove(),1500)})}),{rootMargin:'0px 0px -12% 0px'});X.forEach(x=>io.observe(x))}else $$('.cv').forEach(x=>x.remove());
+
+/* ---- the message ---- */
+const F=['name','company','area','msg'],val=i=>$('#f-'+i).value.trim();write=()=>{const [n,c,a,m]=F.map(val),t=['Hi Abdullah, I saw your website.',(n||c)&&`I am ${[n,c].filter(Boolean).join(', ')}.`,$('#f-area').selectedIndex>0&&`Topic: ${a}.`,m].filter(Boolean).join('\n');$('#send').href=link(t);$('#mail').href=`mailto:${DATA.mail}?subject=${encodeURIComponent('Enquiry'+($('#f-area').selectedIndex>0?': '+a:'')+(c?', '+c:''))}&body=${encodeURIComponent(t)}`};
+const old=store.get('talk');if(old)F.forEach(i=>{if(old[i])$('#f-'+i).value=old[i]});$('#talk').addEventListener('input',()=>{write();store.set('talk',Object.fromEntries(F.map(i=>[i,$('#f-'+i).value])))});$('#talk').addEventListener('submit',e=>{e.preventDefault();$('#send').click()});addEventListener('pageshow',write);write();
+
+/* ---- menu ---- */
+const menu=$('#menu');menu.addEventListener('click',e=>{if(e.target.closest('div a'))menu.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.firstElementChild.focus()}});document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
 })();

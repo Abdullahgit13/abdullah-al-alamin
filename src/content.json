@@ -1,0 +1,427 @@
+{
+ "meta": {
+  "title": "Abdullah Al Alamin | Global Business Growth Consultant & AI Transformer",
+  "description": "Growth consultant in Dhaka. I help owners scale their business, use AI in daily work and sell in new countries. Book a 30-minute call on WhatsApp."
+ },
+ "nav": [
+  {
+   "t": "Services",
+   "h": "#scale"
+  },
+  {
+   "t": "Work",
+   "h": "#work"
+  },
+  {
+   "t": "Notes",
+   "h": "#notes"
+  },
+  {
+   "t": "About",
+   "h": "#about"
+  }
+ ],
+ "cta": "Message me on WhatsApp",
+ "hero": {
+  "h1": [
+   "I scale businesses.",
+   "I transform them with AI.",
+   "I take them global."
+  ],
+  "sub": "I am Abdullah Al Alamin, a growth consultant in Dhaka. I help owners grow without chaos, use AI in daily work and sell abroad. Write to me in Bangla or English.",
+  "cta2": "Where do I start?",
+  "hint": "Drag or tap me",
+  "tags": [
+   "Brand",
+   "Growth",
+   "AI",
+   "Global markets"
+  ]
+ },
+ "proof": {
+  "h2": "The record behind the promise.",
+  "items": [
+   {
+    "n": "14+",
+    "t": "years in brand and marketing"
+   },
+   {
+    "n": "40+",
+    "t": "brands built"
+   },
+   {
+    "n": "11",
+    "t": "transformations delivered"
+   },
+   {
+    "n": "9",
+    "t": "businesses shaped"
+   }
+  ],
+  "groups_intro": "Groups I have worked with",
+  "groups": [
+   "Bengal Group",
+   "Aman Group",
+   "Akij Food & Beverage",
+   "Pran-RFL",
+   "Metrocem",
+   "Daffodil Group",
+   "Lovello",
+   "Betopia Group"
+  ],
+  "where": "I have worked in consumer goods, cement, food, education and technology, across Bangladesh, South Asia, Asia Pacific and the Gulf."
+ },
+ "services": [
+  {
+   "id": "scale",
+   "name": "Business growth and scale-up",
+   "h2": "Growth happens. Scale is engineered.",
+   "p": "Orders keep coming, and you still approve every invoice. I fix the base first. Then we plan how to grow.",
+   "time": "3 to 12 months. Fixed fee, paid stage by stage.",
+   "who": "You sell more than last year, but the business still runs on you. Staff wait for your phone call. One bad year could undo five good ones.",
+   "do": [
+    "Check what you really earn on each sale",
+    "Get brand, marketing and sales working together",
+    "Make it clear who does what and who decides",
+    "Choose the next markets, dealers and channels",
+    "Set up simple numbers you can check every week"
+   ],
+   "get": [
+    "A team that can work without calling you all day",
+    "Clear numbers: what is working, what to stop",
+    "A growth plan your managers helped to make"
+   ],
+   "wa": "Hello Abdullah, I want to grow my business without everything depending on me. This is what we sell and where we are stuck: "
+  },
+  {
+   "id": "net",
+   "name": "AI business transformation",
+   "h2": "Everyone is selling you AI. I actually run it.",
+   "p": "I have run brand, content and campaigns with AI inside the daily work. I will show you where it can help you, and where to save your money.",
+   "time": "Plan in 4 weeks. Full work 3 to 6 months. Fixed fee.",
+   "who": "You have seen the demos. You still do not know what would change in your office on Monday morning. You want to hear it from someone who uses AI at work.",
+   "do": [
+    "Sit with your team and see where the hours go",
+    "Pick the few jobs where AI is worth paying for",
+    "Choose tools that fit your budget",
+    "Set up reports so you decide from real numbers",
+    "Train your people on their own daily work"
+   ],
+   "get": [
+    "A clear plan: what to change first, and what to skip",
+    "A team that gets more done in the same day",
+    "Managers who can tell useful AI from noise"
+   ],
+   "wa": "Hello Abdullah, I want to use AI in my business but I do not know where to begin. The work that takes us the most time is: "
+  },
+  {
+   "id": "globe",
+   "name": "Global brand and international expansion",
+   "h2": "Local leadership is the floor, not the ceiling.",
+   "p": "You lead at home. I help you pick the first country, make your brand clear to buyers there and find the right way in.",
+   "time": "Plan in 6 to 8 weeks. Full work 6 to 12 months. Fixed fee.",
+   "who": "You have a good product, and people here trust your name. Now you want to sell in another country. You need to know which one, through whom and at what cost.",
+   "do": [
+    "Decide which country comes first and which can wait",
+    "Find out what buyers there care about",
+    "Make your name, pack and story work for them",
+    "Choose how to enter: distributor, partner or own office",
+    "Find the partners and plan the launch"
+   ],
+   "get": [
+    "A realistic plan: which market, how and when",
+    "A brand that buyers in that country understand",
+    "A launch plan your team can follow step by step"
+   ],
+   "wa": "Hello Abdullah, we sell well at home and want to sell abroad. Our product, and the country we have in mind: "
+  },
+  {
+   "id": "tree",
+   "name": "Sustainable brand and SDG strategy",
+   "h2": "The next decade belongs to businesses the world can trust.",
+   "p": "Foreign buyers now ask how you treat people and the planet. I help you give an honest answer, with proof.",
+   "time": "Plan in 6 to 8 weeks. Support for 3 to 6 months. Fixed fee.",
+   "who": "A buyer asks what you do about waste, wages or energy. Nobody in the office has a clear answer. If the answer is weak, the order can go to someone else.",
+   "do": [
+    "Check what you already do well and what is missing",
+    "Pick the few UN goals (SDGs) that fit your business",
+    "Put them into daily work, with a person in charge",
+    "Tell your story with no false green claims",
+    "Set up the reports that foreign buyers ask for"
+   ],
+   "get": [
+    "A plan you can show to buyers and investors",
+    "Claims you can prove when someone asks",
+    "A story your staff are proud to repeat"
+   ],
+   "wa": "Hello Abdullah, buyers are asking us about sustainability and we need a better answer. This is what we make and what they asked: "
+  }
+ ],
+ "models": "Hire me for a full project, as a part-time CMO, as a board advisor, or for a 90-day sprint on one problem. The setup can change. I stay responsible every time.",
+ "start": {
+  "h2": "Which one sounds like your business?",
+  "p": "Every business looks like this on a bad day. Tap the line that sounds like yours.",
+  "options": [
+   {
+    "t": "We sell more, but I still approve everything.",
+    "to": "scale",
+    "say": "The business grew, but the rules are still in your head. I would write down every decision you made last week, then hand over the small ones first.",
+    "wa": "Hello Abdullah, we sell more now but I still approve everything myself. The decisions that take most of my day are: "
+   },
+   {
+    "t": "We pay for marketing and cannot see the sales.",
+    "to": "scale",
+    "say": "Marketing and sales are probably not talking to each other. I would follow ten enquiries from the ad to the invoice, and see where each one stopped.",
+    "wa": "Hello Abdullah, we pay for marketing but cannot see the sales from it. This is what we spend on now: "
+   },
+   {
+    "t": "Everyone says use AI. Nobody says where.",
+    "to": "net",
+    "say": "You are probably being shown tools before anyone looks at your work. I would take one slow job, like quotations or monthly reports, and test AI there.",
+    "wa": "Hello Abdullah, everyone tells us to use AI but we do not know where. The slowest job in our office is: "
+   },
+   {
+    "t": "We lead here. Now we want to sell abroad.",
+    "to": "globe",
+    "say": "Knowing someone there helps, but it is not enough. I would compare three countries on price, rules and buyers before you book a flight.",
+    "wa": "Hello Abdullah, we do well at home and want to sell abroad. Our product, and the countries we are thinking about: "
+   },
+   {
+    "t": "A foreign buyer asked about sustainability. We froze.",
+    "to": "tree",
+    "say": "You may be doing more than you have written down. I would collect the proof you already have, then list the gaps this buyer cares about.",
+    "wa": "Hello Abdullah, a foreign buyer asked us about sustainability and we had no good answer. This is what they asked: "
+   }
+  ],
+  "again": "Try another"
+ },
+ "work": {
+  "h2": "What I did, and what came out",
+  "p": "Photos: me speaking at different events.",
+  "items": [
+   {
+    "org": "Betopia Group",
+    "field": "Technology and AI",
+    "h3": "One story for 22+ business units",
+    "did": "I led a central team of 71 people, for a group serving 80+ countries. We gave it one company story and one set of brand rules. AI was part of the daily work on content and campaigns.",
+    "out": "The group went from limited visibility to nationwide recognition.",
+    "img": "stage",
+    "short": "Betopia"
+   },
+   {
+    "org": "Metrocem Group",
+    "field": "Cement and building materials",
+    "h3": "Dealers and homeowners, in one plan",
+    "did": "I led brand and the media center for nearly four years. A dealer sells the cement and a family lives in the house. I planned media, digital work and local events so both heard the same thing.",
+    "out": "Dealers, traders, companies and homeowners, planned for together.",
+    "img": "hall",
+    "short": "Metrocem"
+   },
+   {
+    "org": "Daffodil Group",
+    "field": "Education",
+    "h3": "One online voice, several institutions",
+    "did": "I was Head of eMedia for more than four years. I ran content, campaigns and online community for several institutions, and looked after what people read about them.",
+    "out": "One shared way to tell the story of several institutions online.",
+    "img": "beliefs",
+    "short": "Daffodil"
+   },
+   {
+    "org": "Bengal Group of Industries",
+    "field": "Industrial group, including cement",
+    "h3": "Many industries under one name",
+    "did": "I was Head of Brand and Communication for a year. I led brand strategy, media and campaigns, and worked to keep the message the same for customers, dealers and the press.",
+    "out": "The Business Standard interviewed me on Bengal Cement. Brand Practitioners covered its brand direction.",
+    "img": "present",
+    "short": "Bengal"
+   }
+  ]
+ },
+ "notes": {
+  "h2": "Field notes from the operator's chair.",
+  "p": "Short lessons on brand and growth. Use one today.",
+  "items": [
+   {
+    "id": "ninety",
+    "poster": "First 90 days: fix one thing people can see.",
+    "sub": "For a new marketing head, and the owner who hired one.",
+    "caption": "A new marketing head often wants to change the logo in week one. Spend the first month with dealers, sales people and customers. Then fix one thing they all complained about. On day 60, ask them if they noticed."
+   },
+   {
+    "id": "craft",
+    "poster": "AI is a craft tool. Taste still matters.",
+    "sub": "The tool is fast. Someone still has to say no.",
+    "caption": "Give AI to a good writer and you get more good work. Give it to a careless one and you get more bad work, faster. Before you buy a tool, decide who in your office will check what comes out."
+   },
+   {
+    "id": "compound",
+    "poster": "Will this still work in year five?",
+    "sub": "Compounding beats virality.",
+    "caption": "Most viral posts are forgotten by next week. A clear promise, kept for five years, is what a dealer repeats to a customer. Before you approve the next campaign, ask if you would be happy to run it again next year."
+   },
+   {
+    "id": "public",
+    "poster": "You lose trust in public. Rebuild it there.",
+    "sub": "If people saw it break, let them see it fixed.",
+    "caption": "When people doubt a company, silence makes it worse. Say what is true and what you are changing. Tell dealers, staff and the press the same thing. Then let them see the work, because people believe what they can see."
+   },
+   {
+    "id": "geography",
+    "poster": "A new country is a new business.",
+    "sub": "Same product, different buyer.",
+    "caption": "Your best ad in Dhaka may mean nothing in Dubai. Buyers there have other habits and other brands they already trust. Before you ship anything, call five of them and ask what they use today."
+   },
+   {
+    "id": "field",
+    "poster": "Go to the market before the meeting.",
+    "sub": "Senior leaders are made in the field.",
+    "caption": "A dealer can tell you in five minutes what a report hides for a month. Stand at one shop counter this week and watch three customers buy. Start your next meeting with what you saw."
+   },
+   {
+    "id": "export",
+    "poster": "Bangladesh's next export is AI talent.",
+    "sub": "Our people can sell AI work to the world from here.",
+    "caption": "The world already buys what our people make. The next order could be AI work, done from a desk in Dhaka. If you run a company, choose two people this month and pay for their training. I wrote more about this on LinkedIn.",
+    "url": "https://www.linkedin.com/in/abdullah13/recent-activity/articles/"
+   },
+   {
+    "id": "critics",
+    "poster": "Success always has critics. Some of them are right.",
+    "sub": "A country needs builders, and people who question them.",
+    "caption": "Build something big and people will question it. Answer the fair questions with facts and papers. Leave the rest and go back to work. I wrote more about this on LinkedIn.",
+    "url": "https://www.linkedin.com/in/abdullah13/recent-activity/articles/"
+   }
+  ]
+ },
+ "about": {
+  "h2": "I did not learn marketing in a boardroom. I learned it in the field.",
+  "p": [
+   "I started on the ground, with markets, dealers, shops and real customers. That is where I learned what most marketing plans miss. A brand is what the dealer believes, what the customer repeats and what the numbers show.",
+   "Today I am Chief Business Officer at Astronode. I also consult, for a few owners at a time. Most businesses have enough ambition. They are missing the setup to carry it, and I have built that inside companies eleven times.",
+   "I build my own ventures too. I know how it feels to put your own money behind a brand, so I am careful with yours. I hold an iMBA from the University of Illinois in the USA, and I am doing a PhD on AI in modern advertising."
+  ],
+  "career_h3": "My main roles since 2016",
+  "career": [
+   {
+    "role": "Chief Business Officer",
+    "org": "Astronode",
+    "when": "Nov 2026 to now"
+   },
+   {
+    "role": "Led group marketing",
+    "org": "Betopia Group",
+    "when": "From July 2025"
+   },
+   {
+    "role": "Head of Brand and Communication",
+    "org": "Bengal Group of Industries",
+    "when": "Jun 2024 to Jun 2025"
+   },
+   {
+    "role": "Deputy Manager, Brand and Media Center Lead",
+    "org": "Metrocem Group",
+    "when": "Aug 2020 to Jun 2024"
+   },
+   {
+    "role": "Head of eMedia",
+    "org": "Daffodil Group",
+    "when": "Feb 2016 to Aug 2020"
+   }
+  ],
+  "study_h3": "What I studied",
+  "study": [
+   {
+    "what": "PhD, AI in modern advertising",
+    "where": "In progress"
+   },
+   {
+    "what": "iMBA",
+    "where": "Gies College of Business, University of Illinois Urbana-Champaign, USA"
+   },
+   {
+    "what": "MBA in Human Resource Management",
+    "where": "Daffodil Institute of IT"
+   },
+   {
+    "what": "BBA in Marketing",
+    "where": "Daffodil Institute of IT"
+   }
+  ],
+  "lang": "I speak Bangla, English and Hindi.",
+  "press_h3": "In the press",
+  "press": [
+   {
+    "t": "My interview on Bengal Cement",
+    "who": "The Business Standard, 24 Dec 2024",
+    "url": "https://www.tbsnews.net/economy/corporates/bengal-cement-eyes-market-leadership-renewed-vision-1025921"
+   },
+   {
+    "t": "The brand direction of Bengal Cement",
+    "who": "Brand Practitioners",
+    "url": "https://brandpractitioners.com/?p=42623"
+   }
+  ],
+  "film": "My job in 31 seconds"
+ },
+ "steps": {
+  "h2": "From your first message to a proposal",
+  "items": [
+   {
+    "h3": "Tell me about the work",
+    "p": "Write to me on WhatsApp or email. I read every message myself and reply within two business days."
+   },
+   {
+    "h3": "We talk for 30 minutes",
+    "p": "I ask, you explain. If I am the wrong person for it, I will say so and point you to someone better."
+   },
+   {
+    "h3": "You get a written proposal",
+    "p": "It comes within five working days: what I will do, how long it takes and one fixed fee."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Fair questions before you call",
+  "items": [
+   {
+    "q": "Will this increase my sales?",
+    "a": "I will not promise a number. Your price, your stock and your sales people matter too. Before we start, we agree what a good result looks like."
+   },
+   {
+    "q": "How much does it cost?",
+    "a": "It depends on the size of the work. We talk first. Then you get one fixed fee in writing, within five working days. There is no hourly billing, and nothing starts until you say yes."
+   },
+   {
+    "q": "I already have an agency. Why add you?",
+    "a": "Keep them if they are good. An agency makes the ads. I help you decide what the ads should say and who they are for, so you can judge what comes back."
+   },
+   {
+    "q": "I am outside Bangladesh. Can we work together?",
+    "a": "Yes. We can meet by video call and stay in touch on WhatsApp, in English, Bangla or Hindi. I have worked across South Asia, Asia Pacific and the Gulf."
+   }
+  ]
+ },
+ "contact": {
+  "h2": "Tell me about the work.",
+  "p": "What is the problem, when must it be fixed, and what would a good result look like? A few lines are enough.",
+  "name": "Your name",
+  "company": "Company",
+  "area": "What do you need help with?",
+  "areas": [
+   "Choose one",
+   "Scale my business",
+   "AI business transformation",
+   "Going international",
+   "Sustainable brand and SDG strategy",
+   "Part-time CMO or board advisory",
+   "Speaking or event",
+   "Something else"
+  ],
+  "msg": "Your message",
+  "msg_hint": "Example: We have 40 dealers and sales stopped growing this year.",
+  "send": "Send on WhatsApp",
+  "mail": "Send by email",
+  "note": "Your message opens ready to send. You press send, and I reply within two business days."
+ },
+ "foot": "Business growth consultant and AI transformer, Dhaka"
+}
