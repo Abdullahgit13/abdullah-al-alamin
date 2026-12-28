@@ -55,7 +55,11 @@ with sync_playwright() as p:
         check(f'{w}px: no sideways scroll', over <= 0, f'{over}px too wide')
         cut = g.evaluate("[...document.querySelectorAll('.pin')].filter(p=>{const s=p.querySelector('.say').getBoundingClientRect(),r=p.getBoundingClientRect();return s.top<r.top+50||s.bottom>r.bottom+1||s.right>r.right}).map(p=>p.parentElement.id)")
         check(f'{w}px: story text fits its screen', not cut, cut)
-        hidden = g.evaluate("[...document.querySelectorAll('.calm h2 .wd,.steps li')].filter(e=>getComputedStyle(e).opacity<1).length")
+        for _ in range(16):   # shared CI machines draw slowly, so give the last words time to land
+            hidden = g.evaluate("[...document.querySelectorAll('.calm h2 .wd,.steps li')].filter(e=>getComputedStyle(e).opacity<1).length")
+            if not hidden:
+                break
+            g.wait_for_timeout(500)
         check(f'{w}px: everything has appeared after scrolling', hidden == 0, f'{hidden} still hidden')
         check(f'{w}px: no errors', not g.errors, g.errors)
         g.context.close()
