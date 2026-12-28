@@ -88,3 +88,4 @@ form{display:grid;gap:14px;padding-top:8px}.r2{display:grid;grid-template-column
 .bar .me{overflow:hidden;text-overflow:ellipsis}.end::after{display:none!important}
 @media(max-height:500px) and (orientation:landscape) and (min-aspect-ratio:13/9){.pin{padding-block:calc(var(--bar) + 6px) 14px}.say,#top .say{width:47%;gap:10px}.panel{padding-top:84px!important}h1,.pin h2{font-size:24px!important}.ln{white-space:normal}.pin .lead,.time{font-size:14.5px}.tags,.grp{display:none!important}.lead{font-size:15.5px}.btn{min-height:46px}.sky{min-height:0}.end{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important}.sky{order:2!important}.panel{border-radius:0!important}}
 @media(max-width:335px){.bar .me{font-size:13px}}
+.flat .fb{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 84%,transparent) center/100% 100%,linear-gradient(#000 78%,transparent 97%) center/100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
