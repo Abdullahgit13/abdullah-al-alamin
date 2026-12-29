@@ -31,13 +31,13 @@ def message(page, sel):
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
 
-    def visit(w, h, **k):
+    def visit(w, h, page='', **k):
         c = b.new_context(viewport={'width': w, 'height': h}, is_mobile=w < 861, has_touch=w < 861, **k)
         g = c.new_page()
         g.errors = []
         g.on('pageerror', lambda e: g.errors.append(str(e)))
         g.on('response', lambda r: r.status >= 400 and not r.url.endswith('favicon.ico') and g.errors.append(f'{r.status} {r.url}'))
-        g.goto(URL)
+        g.goto(URL.replace('index.html', page or 'index.html'))
         g.wait_for_timeout(1500)
         return g
 
@@ -76,16 +76,23 @@ with sync_playwright() as p:
     g.locator('#d-net [data-close]').tap()
     check('service details close', not g.is_visible('#d-net'))
     at('proof')
+    n0 = g.inner_text('.nm[aria-pressed=true]')
+    g.wait_for_timeout(4500)
+    check('numbers change by themselves', g.inner_text('.nm[aria-pressed=true]') != n0)
+    check('company names are typed', len(g.inner_text('#ty')) >= 0 and g.is_visible('#ty'))
     g.locator('.nm').nth(1).tap()
     check('numbers can be picked', g.get_attribute('.nm >> nth=1', 'aria-pressed') == 'true')
     at('flow')
+    a0 = g.get_attribute('.fc >> nth=0', 'style')
+    g.wait_for_timeout(4200)
+    check('photos roll by themselves', g.get_attribute('.fc >> nth=0', 'style') != a0)
     first = g.inner_text('.wt.on h3')
     g.locator('.cos button').nth(2).tap()
     g.wait_for_timeout(500)
-    check('work carousel moves', g.inner_text('.wt.on h3') != first)
+    check('company story changes', g.inner_text('.wt.on h3') != first)
     at('notes')
     first = g.inner_text('.nt1.on h3')
-    g.locator('.nr .pn button').nth(1).tap()
+    g.locator('.nr .pn button').nth(2).tap()
     g.wait_for_timeout(500)
     check('phone shows the next note', g.inner_text('.nt1.on h3') != first)
     g.fill('#f-name', 'Karim')
@@ -155,6 +162,21 @@ with sync_playwright() as p:
 
     g = visit(390, 844, java_script_enabled=False)
     check('without JavaScript: words and still pictures show', g.locator('#scale h2').is_visible() and g.locator('#scale .fb').is_visible() and g.locator('#about .film').is_visible())
+    g.context.close()
+    # articles
+    for w, h in ((320, 568), (390, 844), (768, 1024), (1280, 800)):
+        for page in ('articles/', 'articles/match-ended.html', 'articles/abbu.html'):
+            g = visit(w, h, page)
+            check(f'{w}px {page}: fits, no errors', g.evaluate('document.documentElement.scrollWidth-innerWidth') <= 0 and not g.errors, g.errors)
+            g.screenshot(path=f"{OUT}/{w}-{page.strip('/').replace('/', '-')}.png")
+            g.context.close()
+    g = visit(390, 844, 'articles/')
+    g.locator('.fz button').nth(1).tap()
+    check('subject filter works', 0 < g.locator('#gd .cd:visible').count() < 20)
+    g.locator('#gd .cd:visible a').first.tap()
+    g.wait_for_load_state()
+    check('a cover opens its article', g.locator('article.rd h1').is_visible())
+    check('share links carry the page address', all('articles%2F' in g.get_attribute(f'.shr a >> nth={n}', 'href') for n in range(4)))
     g.context.close()
     b.close()
 

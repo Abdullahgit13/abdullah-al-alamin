@@ -13,8 +13,8 @@
    "h": "#work"
   },
   {
-   "t": "Notes",
-   "h": "#notes"
+   "t": "Articles",
+   "h": "articles/"
   },
   {
    "t": "About",
@@ -24,11 +24,11 @@
  "cta": "Message me on WhatsApp",
  "hero": {
   "h1": [
-   "I scale businesses.",
-   "I transform them with AI.",
-   "I take them global."
+   "Building companies.",
+   "Scaling brands.",
+   "Shipping the future with AI."
   ],
-  "sub": "I am Abdullah Al Alamin, a growth consultant in Dhaka. I help owners grow without chaos, use AI in daily work and sell abroad. Write to me in Bangla or English.",
+  "sub": "Hi, I am Abdullah Al Alamin, a business growth consultant and AI transformer in Dhaka, Bangladesh. I help owners grow without chaos, use AI in daily work and sell abroad.",
   "cta2": "Where do I start?",
   "hint": "Drag or tap me",
   "tags": [
@@ -36,13 +36,18 @@
    "Growth",
    "AI",
    "Global markets"
+  ],
+  "h1b": [
+   "I scale businesses.",
+   "I transform them with AI.",
+   "I take them global."
   ]
  },
  "proof": {
   "h2": "The record behind the promise.",
   "items": [
    {
-    "n": "14+",
+    "n": "15+",
     "t": "years in brand and marketing"
    },
    {
@@ -50,23 +55,24 @@
     "t": "brands built"
    },
    {
-    "n": "11",
+    "n": "20+",
     "t": "transformations delivered"
    },
    {
-    "n": "9",
+    "n": "12+",
     "t": "businesses shaped"
    }
   ],
   "groups_intro": "Groups I have worked with",
   "groups": [
-   "Bengal Group",
-   "Aman Group",
-   "Akij Food & Beverage",
-   "Pran-RFL",
-   "Metrocem",
+   "RSJ & QCP Insp. India",
+   "PRAN-RFL Group",
+   "Akij Group",
+   "Lovello Ice Cream",
    "Daffodil Group",
-   "Lovello",
+   "Metrocem Group",
+   "Bengal Group of Industries",
+   "Aman Group",
    "Betopia Group"
   ],
   "where": "I have worked in consumer goods, cement, food, education and technology, across Bangladesh, South Asia, Asia Pacific and the Gulf."
@@ -193,48 +199,206 @@
     "wa": "Hello Abdullah, a foreign buyer asked us about sustainability and we had no good answer. This is what they asked: "
    }
   ],
-  "again": "Try another"
+  "again": "Try another",
+  "cta": "None of these? Tell me yours",
+  "cta_wa": "Hello Abdullah, my problem is a little different: "
  },
  "work": {
   "h2": "What I did, and what came out",
-  "p": "Photos: me speaking at different events.",
+  "p": "On stage, with teams, with guests and on the road.",
   "items": [
    {
+    "id": "betopia",
+    "short": "Betopia",
     "org": "Betopia Group",
     "field": "Technology and AI",
-    "h3": "One story for 22+ business units",
-    "did": "I led a central team of 71 people, for a group serving 80+ countries. We gave it one company story and one set of brand rules. AI was part of the daily work on content and campaigns.",
+    "when": "Jul 2025 to Nov 2026",
+    "h3": "Marketing and projects for 22+ business units",
+    "did": "I was Group Chief Marketing Officer and Chief PMO, and I led 71 people. One part of the job was marketing for a group with 22+ business units. The other part was keeping its projects organised.",
     "out": "The group went from limited visibility to nationwide recognition.",
-    "img": "stage",
-    "short": "Betopia"
+    "company": "Seven people and Tk 5 lakh were enough to start in 2017, under the name Bdcalling IT. In July 2026 the group had about 5,000 staff and clients in more than 80 countries.",
+    "source": {
+     "name": "The Business Standard, July 2026",
+     "url": "https://www.tbsnews.net/economy/corporates/betopia-unveils-vision-2030-plans-double-workforce-1486401"
+    }
    },
    {
-    "org": "Metrocem Group",
-    "field": "Cement and building materials",
-    "h3": "Dealers and homeowners, in one plan",
-    "did": "I led brand and the media center for nearly four years. A dealer sells the cement and a family lives in the house. I planned media, digital work and local events so both heard the same thing.",
-    "out": "Dealers, traders, companies and homeowners, planned for together.",
-    "img": "hall",
-    "short": "Metrocem"
-   },
-   {
-    "org": "Daffodil Group",
-    "field": "Education",
-    "h3": "One online voice, several institutions",
-    "did": "I was Head of eMedia for more than four years. I ran content, campaigns and online community for several institutions, and looked after what people read about them.",
-    "out": "One shared way to tell the story of several institutions online.",
-    "img": "beliefs",
-    "short": "Daffodil"
-   },
-   {
+    "id": "bengal",
+    "short": "Bengal",
     "org": "Bengal Group of Industries",
     "field": "Industrial group, including cement",
-    "h3": "Many industries under one name",
-    "did": "I was Head of Brand and Communication for a year. I led brand strategy, media and campaigns, and worked to keep the message the same for customers, dealers and the press.",
-    "out": "The Business Standard interviewed me on Bengal Cement. Brand Practitioners covered its brand direction.",
-    "img": "present",
-    "short": "Bengal"
+    "when": "Jun 2024 to Jun 2025",
+    "h3": "Twelve businesses, one brand system",
+    "did": "I was Head of Brand and Communication for a year. The group runs many businesses, and my work was to make them look and sound like one family. I also led the branding of Bengal Cement.",
+    "out": "12 business units came under one brand system. The Business Standard interviewed me about Bengal Cement in December 2024.",
+    "company": "The first factory was a small one in Old Dhaka, opened in 1969 with Tk 3,500. It made plastic goods. That company, Bengal Plastic, was later named Enterprise of the Year 2007.",
+    "source": {
+     "name": "The Daily Star, May 2008",
+     "url": "https://archive.thedailystar.net/suppliments/businessawards2007/enterprise.htm"
+    }
+   },
+   {
+    "id": "metrocem",
+    "short": "Metrocem",
+    "org": "Metrocem Group",
+    "field": "Cement and building materials",
+    "when": "Aug 2020 to Jun 2024",
+    "h3": "A cement company with its own talk show",
+    "did": "I was Head of Business and Media Center Lead for almost four years. I looked after the group's media work. I also created a television talk show that carried the company name, Metrocem To The Point.",
+    "out": "Metrocem To The Point went on air on Channel i. A cement company had its own talk show on television.",
+    "company": "Metrocem goes back to 1988, and cement joined the business in 2003. In February 2014 it showed a new logo and a plan to lift cement capacity from 1,000 to 2,500 tonnes.",
+    "source": {
+     "name": "The Financial Express, February 2014",
+     "url": "https://today.thefinancialexpress.com.bd/print/metrocem-re-launches-logo"
+    }
+   },
+   {
+    "id": "daffodil",
+    "short": "Daffodil",
+    "org": "Daffodil Group",
+    "field": "Education and technology",
+    "when": "Feb 2016 to Aug 2020",
+    "h3": "A leadership camp for 1,500+ young people",
+    "did": "I was Head of eMedia for four and a half years, looking after the group's online media. I also worked on Camp for Life, a bootcamp that teaches young people life skills and leadership.",
+    "out": "More than 1,500 young people went through Camp for Life and its training in life skills and leadership.",
+    "company": "One computer company, opened in 1990, was the start of the group. Today it counts 29 educational institutions and support ventures in its education network, and more than 5,000 staff.",
+    "source": {
+     "name": "Daffodil Group brochure",
+     "url": "https://daffodil.group/download/documents/brochure/Daffodil-Group-Brochure25.pdf"
+    }
+   },
+   {
+    "id": "aman",
+    "short": "Aman",
+    "org": "Aman Group",
+    "field": "Cement, feed and textiles",
+    "when": "",
+    "h3": "One name, very different buyers",
+    "did": "Aman Group is part of my early career, and the work was brand and marketing. The group makes cement, animal feed and textiles. So one company name has to speak to very different buyers.",
+    "out": "",
+    "company": "The group counts its years from 1984. In May 2017 it opened a second cement mill at Sonargaon, Narayanganj. By its own figures, that mill can make 10,000 tonnes a day.",
+    "source": {
+     "name": "The Daily Star, May 2017",
+     "url": "https://www.thedailystar.net/node/1408762"
+    }
+   },
+   {
+    "id": "lovello",
+    "short": "Lovello",
+    "org": "Lovello Ice Cream",
+    "field": "Ice cream",
+    "when": "",
+    "h3": "Taking an ice cream brand to campus",
+    "did": "I worked on youth and university campaigns for Lovello. Students were the people we wanted to reach, so the work went to where they study. The task was plain: help students get to know the brand.",
+    "out": "",
+    "company": "The brand belongs to Taufika Foods and Agro. In 2021, five years after launch, its managing director put it third by market share, and rural buyers brought in 60 percent of sales.",
+    "source": {
+     "name": "The Daily Star, February 2021",
+     "url": "https://www.thedailystar.net/business/news/lovello-sets-sights-untapped-rural-markets-2044505"
+    }
+   },
+   {
+    "id": "akij",
+    "short": "Akij",
+    "org": "Akij Group",
+    "field": "Food and drinks",
+    "when": "",
+    "h3": "Brand work for food and drinks",
+    "did": "Akij Group is part of my early career. I worked on the food and drinks side, at Akij Food & Beverage. The work was brand and marketing, for things people buy in everyday shops.",
+    "out": "",
+    "company": "Drinks from the Akij Food & Beverage plant at Dhamrai first went on sale in April 2006. By August 2007, 300,000 cans had gone abroad, to Malaysia, Yemen and Dubai.",
+    "source": {
+     "name": "The Financial Express, August 2007",
+     "url": "https://today.thefinancialexpress.com.bd/print/akij-foods-exporting-soft-drinks-to-overseas-market"
+    }
+   },
+   {
+    "id": "pran-rfl",
+    "short": "PRAN-RFL",
+    "org": "PRAN-RFL Group",
+    "field": "Food and household goods",
+    "when": "",
+    "h3": "350% sales growth in 45 days",
+    "did": "My work at PRAN-RFL was early in my career, in the field and at events. It included the KotiPoti Offer for PRAN frozen food, a field campaign that went across the whole country.",
+    "out": "Sales grew 350% in those 45 days. The figure is for frozen food in this campaign, not for the whole group.",
+    "company": "The group grew out of a food processing business from the early 1980s, built on what farmers grow. By its own count it now has over 125,000 direct staff and buyers in about 145 countries.",
+    "source": {
+     "name": "The Business Standard, July 2026",
+     "url": "https://www.tbsnews.net/supplement/pran-rfl-group-how-homegrown-manufacturer-became-one-bangladeshs-biggest-economic-engines"
+    }
    }
+  ],
+  "photos": [
+   [
+    "stage",
+    "On stage with a microphone",
+    ""
+   ],
+   [
+    "huddle",
+    "In a team huddle on a football field, in a yellow shirt",
+    "Office football, Gulshan"
+   ],
+   [
+    "japan",
+    "With two guests from Japan outside the office",
+    "With guests from Japan"
+   ],
+   [
+    "tedx",
+    "On the TEDxBUET stage in a red sweater",
+    "TEDxBUET"
+   ],
+   [
+    "tour",
+    "Showing visitors round the office",
+    "Showing guests round Betopia"
+   ],
+   [
+    "finish",
+    "With a finisher medal at the Egiye Bangladesh 15K event",
+    "Egiye Bangladesh 15K"
+   ],
+   [
+    "hall",
+    "In front of a seated audience",
+    ""
+   ],
+   [
+    "mawa",
+    "An evening with friends at Mawa",
+    "An evening at Mawa, Padma river"
+   ],
+   [
+    "scout",
+    "At a Scout camp in a red shirt and scarf",
+    "Scout camp, December 2026"
+   ],
+   [
+    "beliefs",
+    "Explaining a slide",
+    ""
+   ],
+   [
+    "trophy",
+    "With a football team and their trophy",
+    "Betopia and DBL friendly match"
+   ],
+   [
+    "hills",
+    "With friends on a hill resort terrace",
+    "Lama, Bandarban"
+   ],
+   [
+    "shirt",
+    "Presenting in a printed shirt",
+    ""
+   ],
+   [
+    "air",
+    "A selfie with the team on an airfield",
+    "On the way to the hills"
+   ]
   ]
  },
  "notes": {
@@ -297,10 +461,10 @@
   "h2": "I did not learn marketing in a boardroom. I learned it in the field.",
   "p": [
    "I started on the ground, with markets, dealers, shops and real customers. That is where I learned what most marketing plans miss. A brand is what the dealer believes, what the customer repeats and what the numbers show.",
-   "Today I am Chief Business Officer at Astronode. I also consult, for a few owners at a time. Most businesses have enough ambition. They are missing the setup to carry it, and I have built that inside companies eleven times.",
+   "Today I am Chief Business Officer at Astronode. I also consult, for a few owners at a time. Most businesses have enough ambition. They are missing the setup to carry it, and I have built that inside companies more than twenty times.",
    "I build my own ventures too. I know how it feels to put your own money behind a brand, so I am careful with yours. I hold an iMBA from the University of Illinois in the USA, and I am doing a PhD on AI in modern advertising."
   ],
-  "career_h3": "My main roles since 2016",
+  "career_h3": "My main roles",
   "career": [
    {
     "role": "Chief Business Officer",
@@ -308,9 +472,9 @@
     "when": "Nov 2026 to now"
    },
    {
-    "role": "Led group marketing",
+    "role": "Group Chief Marketing Officer and Chief PMO",
     "org": "Betopia Group",
-    "when": "From July 2025"
+    "when": "Jul 2025 to Nov 2026"
    },
    {
     "role": "Head of Brand and Communication",
@@ -318,7 +482,7 @@
     "when": "Jun 2024 to Jun 2025"
    },
    {
-    "role": "Deputy Manager, Brand and Media Center Lead",
+    "role": "Head of Business, Media Center Lead",
     "org": "Metrocem Group",
     "when": "Aug 2020 to Jun 2024"
    },
@@ -326,6 +490,11 @@
     "role": "Head of eMedia",
     "org": "Daffodil Group",
     "when": "Feb 2016 to Aug 2020"
+   },
+   {
+    "role": "Earlier: Aman Group, Lovello Ice Cream, Akij Group, PRAN-RFL Group, RSJ & QCP Insp. India",
+    "org": "",
+    "when": ""
    }
   ],
   "study_h3": "What I studied",
@@ -423,5 +592,15 @@
   "mail": "Send by email",
   "note": "Your message opens ready to send. You press send, and I reply within two business days."
  },
- "foot": "Business growth consultant and AI transformer, Dhaka"
+ "foot": "Business growth consultant and AI transformer, Dhaka",
+ "articles": {
+  "h2": "Read how I think",
+  "all": "All articles",
+  "pick": [
+   "match-ended",
+   "hire-better",
+   "borders",
+   "mentor"
+  ]
+ }
 }
