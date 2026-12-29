@@ -20,7 +20,7 @@ const box=(m,rect)=>{const k=m+vw+vh;if(k===mode)return;mode=k;W.layout(rect())}
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),paint=c=>{tint=c;W.ground(c);bar.classList.toggle('lite',c[0]+c[1]+c[2]<330&&!bar.classList.contains('solid'))};
 const settle=c=>{if(held===c.shape)return;held=c.shape;W.pose(c.shape,c.shape,0)};
 const frame=()=>{loop=0;const y=mark(),ct=calm.offsetTop,cb=ct+calm.offsetHeight,H=innerHeight;bar.classList.toggle('far',y>H*.6);bar.classList.toggle('solid',(y>ct-60&&y<cb-60)||(y>=cb-60&&(wide()||y>LAST.top+H*.5-70)));
- if(!W)return;const under=y>=ct&&y+H<=cb||(!wide()&&panel.getBoundingClientRect().top<=60);W.run(!under&&!document.hidden&&!$('dialog[open]'));if(under)return;
+ if(bar.classList.contains('solid'))bar.classList.remove('lite');if(!W)return;const under=y>=ct&&y+H<=cb||(!wide()&&panel.getBoundingClientRect().top<=60);W.run(!under&&!document.hidden&&!$('dialog[open]'));if(under)return;
  if(y>ct+calm.offsetHeight/2){box(wide()?'dl':'pl',()=>wide()?{x:vw*.54,y:70,w:vw*.44,h:H-130}:{x:0,y:60,w:vw,h:vh*.5-60});if(held!=='sign'){held='sign';still?W.pose('sign','sign',0):W.morph('sign')}paint(LAST.ground||G.pis);return}
  let i=0;while(i<FIRST.length-1&&y>=FIRST[i+1].top)i++;const c=FIRST[i],n=FIRST[i+1],edge=c.top+c.h-Math.max(vh,c.ph),t=n?clamp((y-edge)/(n.top-edge),0,1):0;
  if(wide())box('d',()=>({x:vw*.47,y:50,w:vw*.51,h:vh-80}));else{mode='';const f=k=>clamp(vh-Math.min(k.sh,vh)-96,150,vh*.48),h=f(c)+(n?(f(n)-f(c))*t:0);W.layout({x:0,y:58,w:vw,h})}
@@ -75,11 +75,11 @@ const swipe=(el,move,done)=>{let id=null,x=0,t=0,d=0;el.addEventListener('pointe
 const keys=(el,go)=>el.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&!e.target.matches('input,textarea,select')){e.preventDefault();go(d)}});
 
 /* ---- work: photos roll by on a 3D arc, right to left, until somebody takes hold of them ---- */
-{const fl=$('.fl'),C=$$('.fc'),T=$$('.wt'),B=$$('.cos button'),n=C.length;let p=0,raf=0,to=null,on=false,last=0,quiet=0;const wrap=v=>((v+n/2)%n+n)%n-n/2;
+{const fl=$('.fl'),C=$$('.fc'),T=$$('.wt'),B=$$('.cos button'),n=C.length;let p=0,raf=0,to=null,on=false,last=0,quiet=0;const mouse=matchMedia('(hover:hover)').matches,rest=()=>$('#flow').matches(':focus-visible')||mouse&&fl.matches(':hover');const wrap=v=>((v+n/2)%n+n)%n-n/2;
  const put=()=>{const w=C[0].offsetWidth;C.forEach((c,i)=>{const o=wrap(i-p),a=Math.abs(o);if(a>2.3){if(c.style.visibility!=='hidden')c.style.visibility='hidden';return}c.style.visibility='';c.style.transform=`translateX(${o*w*.76}px) translateZ(${-a*w*.5}px) rotateY(${clamp(o,-1.7,1.7)*-44}deg)`;c.style.zIndex=9-Math.round(a*2);c.style.opacity=clamp(2.1-a,0,1)})};
- const run=now=>{raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;if(to!==null){const d=to-p;if(Math.abs(d)<.003){p=to;to=null}else p+=d*(1-Math.exp(-dt*6.5))}else if(!still&&now>quiet){to=Math.round(p)+1;quiet=now+2300}put();if(on&&(!still||to!==null))raf=requestAnimationFrame(run)};
+ const run=now=>{raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;if(to!==null){const d=to-p;if(Math.abs(d)<.003){p=to;to=null}else p+=d*(1-Math.exp(-dt*6.5))}else if(!still&&now>quiet&&!rest()){to=Math.round(p)+1;quiet=now+2300}put();if(on&&(!still||to!==null))raf=requestAnimationFrame(run)};
  const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(run)}},go=d=>{to=Math.round(to??p)+d;quiet=performance.now()+4500;wake()};
- let hold=null;swipe(fl,d=>{if(hold===null){hold=p;cancelAnimationFrame(raf);raf=0}p=hold-d/(C[0].offsetWidth*.8);put()},(d,v)=>{hold=null;to=null;go(Math.abs(d)<8?0:Math.abs(v)>.5?-Math.sign(d):0)});
+ let hold=null;swipe(fl,d=>{if(hold===null){hold=p;cancelAnimationFrame(raf);raf=0}p=hold-d/(C[0].offsetWidth*.8);put()},(d,v)=>{const h=hold??p;hold=null;to=Math.abs(p-h)>.9?Math.round(p):Math.round(h)-(Math.abs(v)>.4||Math.abs(d)>50?Math.sign(d):0);quiet=performance.now()+4500;wake()});
  fl.addEventListener('click',e=>{const f=e.target.closest('.fc');if(f){const o=Math.round(wrap(+f.dataset.k-p));if(o)go(o)}});keys($('#flow'),go);addEventListener('resize',put);put();
  seen(fl,v=>{on=v;if(v)wake()},{threshold:0,rootMargin:'80px'});
  B.forEach((b,i)=>b.addEventListener('click',()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));T.forEach((t,k)=>t.classList.toggle('on',k===i))}));keys($('.cos'),d=>{const i=B.findIndex(b=>b.getAttribute('aria-pressed')==='true'),b=B[(i+d+B.length)%B.length];b.click();b.focus()})}
@@ -94,13 +94,13 @@ const keys=(el,go)=>el.addEventListener('keydown',e=>{const d={ArrowLeft:-1,Arro
  st.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const r=st.getBoundingClientRect();dev.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*56+'deg');dev.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*22+'deg')});st.addEventListener('pointerleave',show);
  $$('.nr .pn [data-d]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));keys($('.nx'),go);show();
  every($('.nx'),3000,()=>go(1),()=>!stop);
- pz.classList.toggle('off',stop);pz.addEventListener('click',()=>{stop=!stop;pz.classList.toggle('off',stop);pz.setAttribute('aria-label',stop?'Roll the notes':'Pause the notes')});
+ pz.hidden=still;pz.addEventListener('click',()=>{stop=!stop;pz.classList.toggle('off',stop);pz.setAttribute('aria-label',stop?'Roll the notes':'Pause the notes')});
  if(!still){dev.style.setProperty('--ry','-88deg');let once=false;seen(st,v=>{if(v&&!once){once=true;show()}},{threshold:.3})}}
 
 /* ---- film: plays by itself without sound, a tall cut on phones; the button turns the sound on ---- */
 {const box=$('#film'),b=$('#snd'),lab=$('span',b),tall=matchMedia('(max-width:640px)').matches;let v=null,by=false;
  const make=()=>{v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;['muted','playsinline','loop'].forEach(a=>v.setAttribute(a,''));v.preload='auto';v.src=tall?'film-tall.mp4':'film.mp4';v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.addEventListener('playing',()=>v.classList.add('on'),{once:true});$('picture',box).after(v)};
- const words=()=>{const s=v&&!v.muted;lab.textContent=s?'Sound off':'Play with sound';b.classList.toggle('on',!!s)};
+ const words=()=>{const s=v&&!v.muted;lab.textContent=s?'Sound off':'Sound on';b.classList.toggle('on',!!s)};
  b.addEventListener('click',()=>{by=true;if(!v)make();if(v.muted){v.currentTime=0;v.muted=false}else v.muted=true;v.play().catch(()=>{});words()});
  const auto=!still&&!navigator.connection?.saveData;seen(box,on=>{if(on&&(auto||by)){if(!v)make();v.play().catch(()=>{})}else if(!on&&v){v.pause();if(!v.muted){v.muted=true;words()}}},{threshold:.25})}
 

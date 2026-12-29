@@ -71,7 +71,7 @@ def story(n, x):
     return f'<article class="wt{" on" if n == 0 else ""}"><h3>{e(x["h3"])}</h3><p class="soft fd">{e(x["org"])}. {e(x["field"])}.{" " + e(x["when"]) + "." if x["when"] else ""}</p><div class="two n{parts.count("<h4>")}">{parts}</div></article>'
 
 
-work = f'''<section class="sec" id="work"><div class="in"><h2>{wd(w['h2'])}</h2><p class="soft nt">{e(w['p'])}</p><div class="flow" id="flow" aria-roledescription="carousel" aria-label="Photos of Abdullah"><div class="fl">''' + \
+work = f'''<section class="sec" id="work"><div class="in"><h2>{wd(w['h2'])}</h2><p class="soft nt">{e(w['p'])}</p><div class="flow" id="flow" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Photos of Abdullah"><div class="fl">''' + \
     ''.join(f'<figure class="fc" data-k="{n}"><img src="p-{i}.webp" width="720" height="720" alt="{e(t)}" loading="lazy" decoding="async" draggable="false">{f"<figcaption>{e(s)}</figcaption>" if s else ""}</figure>' for n, (i, t, s) in enumerate(w['photos'])) + \
     '''</div></div><div class="cos" role="group" aria-label="Choose a company">''' + ''.join(f'<button type="button" data-k="{n}" aria-pressed="{"true" if n == 0 else "false"}">{e(x["short"])}</button>' for n, x in enumerate(w['items'])) + \
     '''</div><div class="wts">''' + ''.join(story(n, x) for n, x in enumerate(w['items'])) + '</div></div></section>'
@@ -82,13 +82,13 @@ notes = f'''<section class="sec dark" id="notes"><div class="in"><div class="nh"
 <div class="reel" id="reel">''' + ''.join(f'<img src="note-{x["id"]}.webp" width="720" height="900" alt="{e(x["poster"])} {e(x["sub"])}" loading="lazy" decoding="async" draggable="false" data-k="{n}">' for n, x in enumerate(n_['items'])) + \
     f'''</div><p class="cap" id="cap">{e(n_['items'][0]['sub'])}</p><div class="dots" aria-hidden="true">{'<i></i>' * len(n_['items'])}</div></div></div></div>
 <div class="nr"><div class="pn"><button type="button" data-d="-1" aria-label="Previous note"></button><button type="button" class="pz" id="pz" aria-label="Pause the notes"></button><button type="button" data-d="1" aria-label="Next note"></button></div><div class="nts">''' + \
-    ''.join(f'<article class="nt1{" on" if n == 0 else ""}"><h3>{e(x["poster"])}</h3><p>{e(x["caption"])}</p>' + (f'<a class="tl" href="{e(x["url"])}">Read it on LinkedIn</a>' if x.get('url') else '') + '</article>' for n, x in enumerate(n_['items'])) + \
+    ''.join(f'<article class="nt1{" on" if n == 0 else ""}"><h3>{e(x["poster"])}</h3><p>{e(x["caption"])}</p>' + (f'<a class="tl" href="{e(x["url"])}">Read the article</a>' if x.get('url') else '') + '</article>' for n, x in enumerate(n_['items'])) + \
     '''</div></div></div></div></section>'''
 
 a = c['about']
 row = lambda b, s, w='': f'<div class="job"><b>{e(b)}</b><span class="soft">{e(s)}</span>' + (f'<time class="soft">{e(w)}</time>' if w else '') + '</div>'
 about = f'''<section class="sec" id="about"><div class="in"><h2 class="wide">{wd(a['h2'])}</h2>
-<div class="film" id="film"><picture><source media="(max-width:640px)" srcset="film-tall.webp" width="720" height="1280"><img src="film.webp" width="1280" height="720" alt="Short film: Abdullah in the field, on stage, with teams and with guests from abroad" loading="lazy" decoding="async"></picture><button id="snd" type="button"><span>Play with sound</span></button></div>
+<div class="film" id="film"><picture><source media="(max-width:640px)" srcset="film-tall.webp" width="720" height="1280"><img src="film.webp" width="1280" height="720" alt="Short film: Abdullah in the field, on stage, with teams and with guests from abroad" loading="lazy" decoding="async"></picture><button id="snd" type="button"><span>Sound on</span></button></div>
 <div class="ab"><span class="ph"><img src="desk.webp" width="880" height="1100" alt="Abdullah at his desk with a laptop and coffee" loading="lazy" decoding="async">{COVER}</span>
 <div class="rt"><div class="ps">{''.join(f'<p>{e(x)}</p>' for x in a['p'])}</div><div class="qa"><details><summary>{e(a['career_h3'])}</summary><div>{''.join(row(x['role'], x['org'], x['when']) for x in a['career'])}</div></details>
 <details><summary>{e(a['study_h3'])}</summary><div>{''.join(row(x['what'], x['where']) for x in a['study'])}<p class="lang soft">{e(a['lang'])}</p></div></details></div></div></div></div></section>'''

@@ -50,7 +50,7 @@ def share(a, url):
     q = urllib.parse.quote
     x = a['share']['x']
     L = [('Facebook', f'https://www.facebook.com/sharer/sharer.php?u={q(url, "")}'), ('LinkedIn', f'https://www.linkedin.com/sharing/share-offsite/?url={q(url, "")}'),
-         ('X', f'https://x.com/intent/post?url={q(url, "")}&text={q(x)}'), ('WhatsApp', f'https://wa.me/?text={q(a["title"] + " " + url)}')]
+         ('X', f'https://x.com/intent/post?url={q(url, "")}&text={q(x)}'), ('WhatsApp', f'https://wa.me/?text={q(a["title"] + " " + url, "")}')]
     return f'''<div class="shr" data-url="{e(url)}" data-t="{e(a['title'])}"><b>Share this</b><button type="button" class="nat" hidden>Share</button>{''.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{t}</a>' for t, u in L)}<button type="button" class="cp">Copy link</button></div>'''
 
 
@@ -80,9 +80,10 @@ def build(ctx):
         more = [b for b in A if b is not a and b['cat'] == a['cat']][:1]
         more += [b for b in A[n + 1:] + A[:n] if b not in more and b is not a][:3 - len(more)]
         meta = ', '.join(x for x in (when(a), f'{mins(a)} minute read') if x)
+        cta = lambda a: '' if a['cat'] == 'Family' else f"""<a class="btn" href="{ctx['wa'](f'Hello Abdullah, I read your article "{a["title"]}". ')}">Talk to me about this</a>"""
         ld = json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['desc'], 'image': f"{SITE}/share-{a['id']}.jpg", 'author': {'@type': 'Person', 'name': 'Abdullah Al Alamin', 'url': SITE + '/'}, 'mainEntityOfPage': url, **({'datePublished': a['date']} if a.get('date') else {})}).replace('</', '<\\/')
         main = f'''<article class="rd t-{TONE.get(a['cat'], 'bot')}"><header><div class="rh"><a class="cg" href="./">{e(a['cat'])}</a><h1>{e(a['title'])}</h1><p class="lead">{e(a['tag'])}</p><p class="by"><img src="../mono.webp" width="76" height="76" alt="" decoding="async"><span><b>Abdullah Al Alamin</b><span>{e(meta)}</span></span></p></div><div class="rp"><span class="ci">{art(a, '../', True)}{steps_edge(a['id'])}</span></div></header>
-<div class="tx">{share(a, url)}{body(a)}<div class="sg">{ctx['SIGN']}</div>{share(a, url)}<p class="go"><a class="btn" href="{ctx['wa'](f'Hello Abdullah, I read your article "{a["title"]}". ')}">Talk to me about this</a><a class="tl" href="./">All articles</a></p></div></article>
+<div class="tx">{share(a, url)}{body(a)}<div class="sg">{ctx['SIGN']}</div>{share(a, url)}<p class="go">{cta(a)}<a class="tl" href="./">All articles</a></p></div></article>
 <section class="mo"><div class="in"><h2>Read next</h2><div class="gd">{''.join(card(b, '../') for b in more)}</div></div></section>'''
         open(D + f"articles/{a['id']}.html", 'w', encoding='utf-8').write(page(a['id'] + '.html', a['title'], a['desc'], f"share-{a['id']}.jpg", main, 'article', f'<script type="application/ld+json">{ld}</script>'))
     return A

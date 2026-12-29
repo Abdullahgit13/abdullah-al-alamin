@@ -174,9 +174,10 @@ with sync_playwright() as p:
     g.locator('.fz button').nth(1).tap()
     check('subject filter works', 0 < g.locator('#gd .cd:visible').count() < 20)
     g.locator('#gd .cd:visible a').first.tap()
-    g.wait_for_load_state()
+    g.wait_for_url('**/articles/*.html')
+    g.wait_for_selector('article.rd h1')
     check('a cover opens its article', g.locator('article.rd h1').is_visible())
-    check('share links carry the page address', all('articles%2F' in g.get_attribute(f'.shr a >> nth={n}', 'href') for n in range(4)))
+    check('share links carry the page address', all('%2Farticles%2F' in h for h in g.eval_on_selector_all('.shr:first-of-type a', 'a=>a.map(x=>x.href)')))
     g.context.close()
     b.close()
 

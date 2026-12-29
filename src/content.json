@@ -215,7 +215,7 @@
     "when": "Jul 2025 to Nov 2026",
     "h3": "Marketing and projects for 22+ business units",
     "did": "I was Group Chief Marketing Officer and Chief PMO, and I led 71 people. One part of the job was marketing for a group with 22+ business units. The other part was keeping its projects organised.",
-    "out": "The group went from limited visibility to nationwide recognition.",
+    "out": "One team of 71 handled marketing and projects across the group.",
     "company": "Seven people and Tk 5 lakh were enough to start in 2017, under the name Bdcalling IT. In July 2026 the group had about 5,000 staff and clients in more than 80 countries.",
     "source": {
      "name": "The Business Standard, July 2026",
@@ -409,7 +409,7 @@
     "id": "ninety",
     "poster": "First 90 days: fix one thing people can see.",
     "sub": "For a new marketing head, and the owner who hired one.",
-    "caption": "A new marketing head often wants to change the logo in week one. Spend the first month with dealers, sales people and customers. Then fix one thing they all complained about. On day 60, ask them if they noticed."
+    "caption": "A new marketing head often wants to change the logo in week one. Spend the first month with dealers, sales people and customers. Then fix one thing they all complained about. On day 75, ask them if they noticed."
    },
    {
     "id": "craft",
@@ -445,15 +445,15 @@
     "id": "export",
     "poster": "Bangladesh's next export is AI talent.",
     "sub": "Our people can sell AI work to the world from here.",
-    "caption": "The world already buys what our people make. The next order could be AI work, done from a desk in Dhaka. If you run a company, choose two people this month and pay for their training. I wrote more about this on LinkedIn.",
-    "url": "https://www.linkedin.com/in/abdullah13/recent-activity/articles/"
+    "caption": "The world already buys what our people make. The next order could be AI work, done from a desk in Dhaka. If you run a company, choose two people this month and pay for their training.",
+    "url": "articles/ai-talent.html"
    },
    {
     "id": "critics",
     "poster": "Success always has critics. Some of them are right.",
     "sub": "A country needs builders, and people who question them.",
-    "caption": "Build something big and people will question it. Answer the fair questions with facts and papers. Leave the rest and go back to work. I wrote more about this on LinkedIn.",
-    "url": "https://www.linkedin.com/in/abdullah13/recent-activity/articles/"
+    "caption": "Build something big and people will question it. Answer the fair questions with facts and papers. Leave the rest and go back to work.",
+    "url": "articles/critics.html"
    }
   ]
  },
