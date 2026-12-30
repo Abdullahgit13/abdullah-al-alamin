@@ -36,7 +36,7 @@ for f in ['index.html'] + arts:
     for word in ('\u2014', 'former CMO', 'followers', 'office@', 'lorem', '!'):
         if word.lower() in words(h).lower():
             bad.append(f'{f}: wording not allowed: {word!r}')
-if len(arts) < 21:
+if len(arts) < 81:
     bad.append(f'only {len(arts)} article pages')
 
 # weight limits in KB, so the site stays quick on a phone

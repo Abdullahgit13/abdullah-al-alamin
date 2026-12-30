@@ -1,6 +1,6 @@
 # Abdullah Al Alamin, portfolio site
 
-Portfolio and consulting site. One set of 3D blocks sits behind the page and rebuilds itself as you scroll: his portrait, a number, a city, a neural network, a globe, a tree, a heap and his signature. There is also an articles section with 20 pieces, one page each. Drag turns it, a tap breaks it.
+Portfolio and consulting site. One set of 3D blocks sits behind the page and rebuilds itself as you scroll: his portrait, a number, a city, a neural network, a globe, a tree, a heap and his signature. There is also an articles section with 80 pieces, one page each. Drag turns it, a tap breaks it.
 
 No framework and no runtime libraries. The plan behind the design is in `docs/PLAN.md`.
 

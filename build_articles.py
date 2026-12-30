@@ -4,7 +4,7 @@ import html, json, os, re, urllib.parse
 R = os.path.dirname(os.path.abspath(__file__)) + '/'
 e = lambda s: html.escape(str(s), quote=True).replace('&#x27;', "'")
 # one colour family per subject: panel, words on it, the small lit block
-TONE = {'Sports': 'mar', 'Life': 'sky', 'Family': 'but', 'Friends and teachers': 'pis', 'Corporate life': 'bot', 'Business and the world': 'leaf', 'AI and the future': 'bot', 'Brand and growth': 'mar', 'Learning': 'sky'}
+TONE = {'Sports': 'mar', 'Life': 'sky', 'Family': 'but', 'Friends and teachers': 'pis', 'Corporate life': 'bot', 'Business and the world': 'leaf', 'AI and the future': 'bot', 'Brand and growth': 'mar', 'Learning': 'sky', 'Travel': 'leaf', 'Amar Tong': 'mar'}
 MONTH = 'January February March April May June July August September October November December'.split()
 words = lambda a: sum(len(next(iter(b.values())).split()) if not isinstance(next(iter(b.values())), list) else sum(len(x.split()) for x in b['l']) for b in a['body'])
 mins = lambda a: max(2, round(words(a) / 210))
@@ -73,7 +73,7 @@ def build(ctx):
     index = f'''<section class="ah"><div class="in"><h1>Articles</h1><p class="lead">What I learn at work, on the field, on the road and at home. Written the way I talk.</p></div>
 <div class="cf" id="cf" aria-roledescription="carousel" aria-label="Featured articles">{''.join(card(a, '../', 'h2', 'f', n < 1) for n, a in enumerate(lead))}</div></section>
 <section class="al"><div class="in"><div class="fz" role="group" aria-label="Choose a subject"><button type="button" data-c="" aria-pressed="true">All {len(A)}</button>{''.join(f'<button type="button" data-c="{slug(k)}" aria-pressed="false">{e(k)}</button>' for k in cats)}</div>
-<div class="gd" id="gd">{''.join(card(a, '../', 'h2') for a in A)}</div></div></section>'''
+<div class="gd" id="gd">{''.join(card(a, '../', 'h2') for a in A)}</div><p class="mr"><button type="button" class="btn" id="mr" hidden>Show more articles</button></p></div></section>'''
     open(D + 'articles/index.html', 'w', encoding='utf-8').write(page('', 'Articles', 'Notes from Abdullah Al Alamin on business, brand, AI, sports, family and life, written from Dhaka in plain words.', 'share-articles.jpg', index, cls='ix'))
     for n, a in enumerate(A):
         url = f"{SITE}/articles/{a['id']}.html"
@@ -82,7 +82,7 @@ def build(ctx):
         meta = ', '.join(x for x in (when(a), f'{mins(a)} minute read') if x)
         cta = lambda a: '' if a['cat'] == 'Family' else f"""<a class="btn" href="{ctx['wa'](f'Hello Abdullah, I read your article "{a["title"]}". ')}">Talk to me about this</a>"""
         ld = json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['desc'], 'image': f"{SITE}/share-{a['id']}.jpg", 'author': {'@type': 'Person', 'name': 'Abdullah Al Alamin', 'url': SITE + '/'}, 'mainEntityOfPage': url, **({'datePublished': a['date']} if a.get('date') else {})}).replace('</', '<\\/')
-        main = f'''<article class="rd t-{TONE.get(a['cat'], 'bot')}"><header><div class="rh"><a class="cg" href="./">{e(a['cat'])}</a><h1>{e(a['title'])}</h1><p class="lead">{e(a['tag'])}</p><p class="by"><img src="../mono.webp" width="76" height="76" alt="" decoding="async"><span><b>Abdullah Al Alamin</b><span>{e(meta)}</span></span></p></div><div class="rp"><span class="ci">{art(a, '../', True)}{steps_edge(a['id'])}</span></div></header>
+        main = f'''<article class="rd t-{TONE.get(a['cat'], 'bot')}"><header><div class="rh"><a class="cg" href="./#{slug(a['cat'])}">{e(a['cat'])}</a><h1>{e(a['title'])}</h1><p class="lead">{e(a['tag'])}</p><p class="by"><img src="../mono.webp" width="76" height="76" alt="" decoding="async"><span><b>Abdullah Al Alamin</b><span>{e(meta)}</span></span></p></div><div class="rp"><span class="ci">{art(a, '../', True)}{steps_edge(a['id'])}</span></div></header>
 <div class="tx">{share(a, url)}{body(a)}<div class="sg">{ctx['SIGN']}</div>{share(a, url)}<p class="go">{cta(a)}<a class="tl" href="./">All articles</a></p></div></article>
 <section class="mo"><div class="in"><h2>Read next</h2><div class="gd">{''.join(card(b, '../') for b in more)}</div></div></section>'''
         open(D + f"articles/{a['id']}.html", 'w', encoding='utf-8').write(page(a['id'] + '.html', a['title'], a['desc'], f"share-{a['id']}.jpg", main, 'article', f'<script type="application/ld+json">{ld}</script>'))
